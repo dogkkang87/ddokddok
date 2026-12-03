@@ -181,18 +181,21 @@ svg.ic{width:1em;height:1em;vertical-align:-2px}
 .qfloat{position:absolute;top:40%;left:50%;transform:translate(-50%,0);display:flex;align-items:center;gap:6px;color:#3a86ff;pointer-events:none;animation:qf .9s ease-out forwards;z-index:3}
 .qfloat b{font-weight:400;font-size:34px;text-shadow:0 3px 0 #fff}.qfloat small{font-size:16px;color:#f77f00}.qfloat svg{width:28px;height:28px}
 @keyframes qf{to{transform:translate(-50%,-70px);opacity:0}}
-#q-cards{position:absolute;inset:0;background:#fff;z-index:4;display:flex;flex-direction:column;justify-content:center;padding:12px}
-.ctitle{text-align:center;font-size:22px;margin:0 0 10px}
-.crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:800px}
-.qcard{position:relative;aspect-ratio:3/4;background:none;padding:0;transform-style:preserve-3d;transition:transform .45s}
-.qcard .back,.qcard .front{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
-.qcard .back{background:repeating-linear-gradient(45deg,#ffd23f 0 10px,#ffbe0b 10px 20px);border:5px solid #fff}
-.qcard .back::after{content:"?";font-size:48px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.qcard .front{background:var(--cc);color:#fff;transform:rotateY(180deg);text-align:center}
-.qcard .front b{font-weight:400;font-size:clamp(16px,1.8vw,21px);line-height:1.15}.card .front small{font-size:13px;margin-top:6px;opacity:.95;line-height:1.2}
-.qcard.flip{transform:rotateY(180deg)}.qcard.other{opacity:.45}.qcard.mine .front{outline:5px solid var(--sun)}
+.ctitle{text-align:center;font-size:14px;margin:0 0 4px;color:#7f5539}
+#q-cards{background:#fff8e1;border-radius:12px;padding:6px;box-shadow:inset 0 0 0 2px #ffd23f}
+.crow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qcard{min-height:54px;border-radius:12px;background:var(--cc);color:#fff;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.2);line-height:1.1}
+.qcard b{font-weight:400;font-size:16px}.qcard small{font-size:11px;opacity:.95;margin-top:2px}
+.qcard.mine{outline:4px solid var(--sun);transform:scale(1.05)}.qcard.other{opacity:.35}
 #emotes{display:flex;gap:6px;justify-content:center}
 #emotes button{min-height:40px;padding:0 14px;border-radius:99px;background:var(--soft);font-size:15px}
+#pop.evq{max-width:760px;padding:16px;background:#fdf6e3;border:4px solid #e9d8a6}
+.evh b{display:block;font-weight:400;font-size:24px;color:#7f5539}.evh p{margin:4px 0;font-size:16px}
+.evx{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.evx span{font-size:14px;border-radius:99px;padding:3px 10px}.evx .g{background:#d8f3dc;color:#1b4332}.evx .b{background:#ffe0e0;color:#9d0208}
+.evq-q{font-size:clamp(22px,2.6vw,30px);text-align:center;margin:8px 0 2px;word-break:keep-all}.evq-q.big{font-size:clamp(30px,4vw,44px)}.evq-s{text-align:center;color:var(--mut);font-size:15px;min-height:18px}
+.evopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.evopts .opt{min-height:60px;font-size:clamp(20px,2.4vw,28px)}
+.evbar{height:8px;border-radius:99px;background:#e9d8a6;overflow:hidden;margin-top:10px}.evbar i{display:block;height:100%;width:100%;background:#bc6c25;transition:width .1s linear}
+.evres{text-align:center;padding:16px}.evres b{font-weight:400;font-size:32px}.evres.g b{color:#06a77d}.evres.b b{color:#d00000}.evres p{font-size:18px;margin:8px 0}.evres .evans{font-size:15px;color:var(--mut)}
 .qchal{background:#ff006e;color:#fff;border-radius:12px;padding:6px 10px;text-align:center;font-size:16px;animation:pulse .7s infinite alternate}.qchal span{letter-spacing:4px;font-size:18px}.qchal small{display:block;font-size:12px;opacity:.85}
 #chainbar{width:100%;max-width:760px;padding:4px 18px 0;color:#fff}
 .cbt{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.18);margin:6px 0 22px}
@@ -251,6 +254,34 @@ details.ep p{white-space:pre-wrap;font-size:15px;margin:6px 0 0}
 .modal img{width:100%;border-radius:12px;display:block;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .codein{font-size:44px;text-align:center;letter-spacing:12px;text-transform:uppercase;width:100%;border-radius:14px;border:3px solid #d5e3e6;padding:8px;background:var(--soft)}
 
+/* 라운드: 문제 시간 ↔ 게임 시간 */
+#h-phase{background:#f4a300}#scr-game[data-phase=play] #h-phase{background:var(--mint)}
+#scr-game[data-phase=quiz] .quiz{box-shadow:0 0 0 5px #ffbe0b}
+#scr-game[data-phase=quiz] #chainbar{display:none}
+#scr-game:not([data-phase=quiz]) #q-rhead{display:none}
+#scr-game[data-phase=quiz] #q-next{display:none}
+#q-next{font-size:13px;color:#06a77d;text-align:center;background:#e8fbf3;border-radius:10px;padding:3px 8px}
+#rushfx{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:rgba(28,28,40,.45);color:#fff;z-index:2;pointer-events:none}
+#rushfx b{font-weight:400;font-size:clamp(22px,3vw,34px);color:#ffd23f;text-shadow:0 3px 0 rgba(0,0,0,.5)}#rushfx span{font-size:15px}
+#scr-game[data-phase=quiz] #rushfx{display:none}
+#q-round{display:none!important}
+#q-rhead{display:grid;gap:4px}
+.rtop{display:flex;justify-content:space-between;align-items:center}.rtop b{font-weight:400;font-size:20px;color:#ff006e}
+#rh-time{font-size:26px;min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+.rbar{height:10px;border-radius:99px;background:#ffe0ef;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ff006e,#ffbe0b);transition:width .3s}
+.rtiers{display:flex;gap:6px;flex-wrap:wrap;font-size:14px}
+.rtiers span{padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.rtiers span.got{color:#1c1c28}.rtiers span.t1.got{background:#e3b07a}.rtiers span.t2.got{background:#d9dde3}.rtiers span.t3.got{background:#ffd23f}
+.rtiers span.now{margin-left:auto;background:#1c1c28;color:#fff}
+#q-round{flex-direction:column;gap:10px;flex:1;justify-content:center;text-align:center}
+#q-round h3{font-size:26px}#q-round .medal{font-size:20px;padding:8px 14px;border-radius:14px;background:var(--soft)}
+#q-round .medal.t1{background:#f3d2b0}#q-round .medal.t2{background:#e9ecef}#q-round .medal.t3{background:#ffe680}
+#q-round .rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#q-round .rs div{background:var(--soft);border-radius:12px;padding:6px}#q-round .rs b{display:block;font-weight:400;font-size:24px}#q-round .rs small{font-size:12px;color:var(--mut)}
+#q-round .nextq{font-size:18px}#q-round .nextq b{font-weight:400;font-size:34px;color:#ff006e;display:block}
+#q-round .btn{min-height:52px;font-size:18px}
+#q-round .tip{font-size:14px;color:var(--mut)}
+
+
 @media (max-width:980px){.setgrid,.resgrid,.hgrid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
 @media (orientation:portrait),(max-width:820px){
   .play{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
@@ -308,7 +339,7 @@ details.ep p{white-space:pre-wrap;font-size:15px;margin:6px 0 0}
       <div class="lab" style="margin-top:0">대결 상대</div>
       <div class="seg" id="s-bot"><button data-v="0">혼자 모험</button><button data-v="1">봇 쉬움</button><button data-v="2">봇 보통</button><button data-v="3">봇 어려움</button></div>
       <div class="lab">시간</div>
-      <div class="seg" id="s-time"><button data-v="3">3분</button><button data-v="5">5분</button><button data-v="8">8분</button><button data-v="12">12분</button></div>
+      <div class="seg" id="s-time"><button data-v="7">7분</button><button data-v="10">10분</button><button data-v="15">15분</button><button data-v="20">20분</button></div>
       <div class="lab">시작 단계 (깬 단계 다음까지 열려요)</div>
       <div class="seg stg" id="s-stage"></div>
       <p class="note">문제를 맞히면 보석, 연속으로 맞히면 보상이 커지고 보물 카드가 나와요. 틀리면 잠깐 쉬어야 하고 게임에 작은 벌칙이 생겨요.</p>
@@ -327,7 +358,7 @@ details.ep p{white-space:pre-wrap;font-size:15px;margin:6px 0 0}
         <div class="lab">함께 하는 방법</div>
         <div class="seg" id="l-match"><button data-v="vs">대결 · 누가 더 강할까</button><button data-v="coop">협동 · 힘을 합쳐</button></div>
         <div class="lab">시간</div>
-        <div class="seg" id="l-time"><button data-v="3">3분</button><button data-v="5">5분</button><button data-v="8">8분</button><button data-v="12">12분</button></div>
+        <div class="seg" id="l-time"><button data-v="7">7분</button><button data-v="10">10분</button><button data-v="15">15분</button><button data-v="20">20분</button></div>
         <div class="lab">시작 단계 (방장 기록 기준)</div>
         <div class="seg stg" id="l-stage"></div>
       </div>
@@ -353,22 +384,25 @@ details.ep p{white-space:pre-wrap;font-size:15px;margin:6px 0 0}
     <div class="hp hidden" id="h-crys" title="우정 결정">우정 <b id="h-crysn">0</b></div>
     <div class="hp" id="h-stage">1단계</div>
     <div class="hp" id="h-time">5:00</div>
+    <div class="hp" id="h-phase">문제 0:30</div>
     <div class="opps" id="h-opps"></div>
     <button class="mini" id="h-menu" aria-label="멈춤 메뉴">II</button>
   </div>
   <div class="play">
     <div class="stagecol">
-      <div id="field"><canvas id="cv"></canvas><div id="fx"></div><div id="toasts"></div><div id="banner"></div><div id="pop" class="hidden"></div></div>
+      <div id="field"><canvas id="cv"></canvas><div id="fx"></div><div id="rushfx"><b>문제 러시!</b><span>게임은 잠깐 멈춰요 · 정답 보상 2배</span></div><div id="toasts"></div><div id="banner"></div><div id="pop" class="hidden"></div></div>
       <div id="acts"></div>
       <div id="chainbar"><div class="cbt"><i id="cb-fill"></i><b style="left:15%">3</b><b style="left:25%">5<small>카드</small></b><b style="left:50%">10<small>전설</small></b><b style="left:75%">15<small>카드</small></b><b style="left:100%">20<small>전설</small></b></div><p id="cb-next">연속으로 맞히면 보상이 커져요</p></div>
     </div>
     <aside class="quiz" id="quiz">
       <div id="teambar" class="hidden"><i id="teamfill" style="width:0"></i><span>합체 게이지 · 둘이 같이 맞히면 빨리 차요</span></div>
-      <div class="qhead"><span id="q-cat"></span><span id="q-mul"></span></div>
+      <div id="q-rhead"><div class="rtop"><b id="rh-title">문제 라운드 1</b><span id="rh-time">30</span></div><div class="rbar"><i id="rh-bar"></i></div><div class="rtiers" id="rh-tiers"></div></div>
+      <div id="q-next"></div><div class="qhead"><span id="q-cat"></span><span id="q-mul"></span></div>
       <div class="qtext" id="q-text"></div>
       <div class="qsubrow"><span class="qsub" id="q-sub"></span><button id="q-speak" class="hidden">소리 듣기</button></div>
       <div class="qdots" id="q-dots"></div>
       <div class="opts" id="q-opts"></div>
+      <div id="q-round" class="hidden"></div>
       <div id="emotes" class="hidden"><button data-e="최고야!">최고야!</button><button data-e="힘내!">힘내!</button><button data-e="하하하">하하하</button><button data-e="도와줘!">도와줘!</button></div>
       <div id="q-lock" class="hidden"><b>앗! 잠깐 숨 고르기 <span id="q-lockn"></span></b><div id="q-lockans"></div><div id="q-lockex"></div></div>
       <div id="q-cards" class="hidden"></div>
@@ -461,9 +495,9 @@ const G1 = [
   // 빈칸
   { w: 3, lv: [2, 4], f(L) { const a = pick(DANS[L]), b = R(2, 9); const o = numOpts(b, [b + 1, b - 1, b + 2, a, a * b - a]); return { text: `${a} × □ = ${a * b}`, sub: '□에 들어갈 수는?', ...o, cat: 'dan' + a, ex: `${a}×${b}=${a * b} 이니까 □=${b}`, big: true }; } },
   // 묶음 세기 (그림)
-  { w: 3, lv: [1, 3], f(L) { const [t, u, box] = pick(THINGS); const per = pick(DANS[Math.min(L, 3)]), n = R(2, L === 1 ? 4 : 6); const o = numOpts(per * n, mulWrong(per, n)); return { text: `${t} ${per}${u}씩 ${n}${box === '줄' ? '줄' : box}! 모두 몇 ${u}일까요?`, dots: [n, per], ...o, cat: 'dan' + per, ex: `${per}×${n}=${per * n}` }; } },
+  { w: 3, lv: [1, 3], f(L) { const [t, u, box] = pick(THINGS); const per = pick(DANS[Math.min(L, 3)]), n = R(2, L === 1 ? 4 : 6); const o = numOpts(per * n, mulWrong(per, n)); return { text: `${t} ${per}${u}씩 ${n}${box}, 모두?`, dots: [n, per], ...o, cat: 'dan' + per, ex: `${per}×${n}=${per * n}` }; } },
   // 다리/바퀴 세기
-  { w: 3, lv: [1, 4], f(L) { const [t, k, part] = pick(LEGS.filter(x => L > 1 || [2, 4].includes(x[1]))); const n = R(2, L >= 3 ? 9 : 5); const o = numOpts(k * n, mulWrong(k, n)); return { text: `${t} ${n}마리의 ${part}는 모두 몇 개?`.replace('마리', ['자전거', '세발자전거', '자동차'].includes(t) ? '대' : '마리'), sub: `${t} 하나에 ${part} ${k}개`, ...o, cat: 'dan' + k, ex: `${k}×${n}=${k * n}` }; } },
+  { w: 3, lv: [1, 4], f(L) { const [t, k, part] = pick(LEGS.filter(x => L > 1 || [2, 4].includes(x[1]))); const n = R(2, L >= 3 ? 9 : 5); const o = numOpts(k * n, mulWrong(k, n)); return { text: `${t} ${n}마리, ${part}는 모두?`.replace('마리', ['자전거', '세발자전거', '자동차'].includes(t) ? '대' : '마리'), sub: `${t} 하나에 ${part} ${k}개`, ...o, cat: 'dan' + k, ex: `${k}×${n}=${k * n}` }; } },
   // 뛰어세기
   { w: 2, lv: [1, 4], f(L) { const s = pick(L === 1 ? [2, 5, 10] : L === 2 ? [2, 3, 4, 5] : [3, 4, 6, 7, 8, 9]); const st = s * R(0, 2); const seq = [0, 1, 2, 3, 4].map(i => st + s * i); const hole = R(2, 4); const ans = seq[hole]; const show = seq.map((v, i) => i === hole ? '□' : v).join(',  '); const o = numOpts(ans, [ans + 1, ans - 1, ans + s, ans - s, ans + 2]); return { text: show, sub: `${s}씩 뛰어 세요. □는?`, ...o, cat: 'dan' + s, ex: `${s}씩 커져요: ${seq.join(', ')}`, big: true }; } },
   // 크기 비교
@@ -473,7 +507,7 @@ const G1 = [
   // 곱하고 더하기
   { w: 2, lv: [3, 4], f(L) { const a = pick(DANS[L]), b = R(2, 9), c = R(1, 9); const ans = a * b + c; const o = numOpts(ans, [a * b, ans + 1, ans - 1, a * (b + c), ans + 10]); return { text: `${a} × ${b} + ${c} = ?`, sub: '곱셈 먼저!', ...o, cat: 'dan' + a, ex: `${a}×${b}=${a * b}, 거기에 ${BQ.U.josa(c, '을')} 더하면 ${ans}`, big: true }; } },
   // 곱하고 빼기 이야기
-  { w: 2, lv: [4, 4], f() { const [t, u, box] = pick(THINGS); const per = R(3, 9), n = R(3, 6), eat = R(2, per); const ans = per * n - eat; const o = numOpts(ans, [per * n, ans + 1, ans - 1, per * (n - 1), ans + eat * 2]); return { text: `${box} ${n}개에 ${t}가 ${per}${u}씩 있어요. ${eat}${u}를 친구에게 주면 남는 것은?`.replace(`${t}가`, BQ.U.josa(t, '가')).replace(`${eat}${u}를`, `${eat}${u}${hasJong(u) ? '을' : '를'}`), ...o, cat: 'dan' + per, ex: `${per}×${n}=${per * n}, ${per * n}-${eat}=${ans}` }; } },
+  { w: 2, lv: [4, 4], f() { const [t, u, box] = pick(THINGS); const per = R(3, 9), n = R(3, 6), eat = R(2, per); const ans = per * n - eat; const o = numOpts(ans, [per * n, ans + 1, ans - 1, per * (n - 1), ans + eat * 2]); return { text: `${t} ${per}${u}씩 ${n}${box}, ${eat}${u} 먹으면 남는 건?`, ...o, cat: 'dan' + per, ex: `${per}×${n}=${per * n}, ${per * n}-${eat}=${ans}` }; } },
   // 덧셈 워밍업
   { w: 2, lv: [1, 2], f() { const a = R(3, 12), b = R(2, 9); const o = numOpts(a + b, [a + b + 1, a + b - 1, a + b + 10, a + b - 2]); return { text: `${a} + ${b} = ?`, ...o, cat: 'add', ex: `${a}+${b}=${a + b}`, big: true }; } },
   // 짝수 홀수
@@ -489,24 +523,24 @@ const M4 = [
   { w: 2, lv: [1, 2], f() { const b = R(3, 9), q = R(6, 15); const o = numOpts(q, [q + 1, q - 1, q + 2, q * 2]); return { text: `${b * q} ÷ ${b} = ?`, ...o, ex: `${b}×${q}=${b * q}`, big: true }; } },
   { w: 3, lv: [2, 3], f() { const t = pick([[25, [4, 8, 12, 16, 24]], [99, [3, 4, 5, 6, 7]], [50, [6, 14, 18, 22]], [125, [4, 8]], [15, [12, 14, 16]], [11, [23, 34, 45, 52, 63]]]); const a = t[0], b = pick(t[1]); const ans = a * b; const hint = a === 99 ? `100×${b}에서 ${b}를 빼요` : a === 25 ? '25×4=100을 이용!' : a === 125 ? '125×8=1000을 이용!' : a === 11 ? '11 곱하기 비법: 두 숫자를 더해 가운데에!' : '쪼개서 계산해요'; const o = numOpts(ans, [ans + a, ans - a, ans + 10, ans - 1, ans + 100]); return { text: `${a} × ${b} = ?`, sub: '비법 암산', ...o, ex: `${hint} → ${ans}`, big: true }; } },
   { w: 2, lv: [1, 3], f(L) { const kind = pick(L === 1 ? ['add', 'mul2'] : ['mul', 'sq', 'add2', 'fib', 'tri']); let seq, ans, ex; if (kind === 'add') { const s = R(3, 12), d = R(3, 9); seq = [0, 1, 2, 3, 4].map(i => s + d * i); ex = `${d}씩 커져요`; } else if (kind === 'mul2') { const s = R(1, 4); seq = [0, 1, 2, 3, 4].map(i => s * 2 ** i); ex = '2배씩 커져요'; } else if (kind === 'mul') { const s = R(1, 3), k = 3; seq = [0, 1, 2, 3, 4].map(i => s * k ** i); ex = '3배씩 커져요'; } else if (kind === 'sq') { const s = R(1, 4); seq = [0, 1, 2, 3, 4].map(i => (s + i) ** 2); ex = '제곱수: 1×1, 2×2, 3×3…'; } else if (kind === 'add2') { const s = R(1, 5); seq = [s]; for (let i = 1; i < 5; i++) seq.push(seq[i - 1] + i * 2); ex = '더하는 수가 2, 4, 6, 8로 커져요'; } else if (kind === 'fib') { const a = R(1, 3), b = a + R(0, 2); seq = [a, b]; for (let i = 2; i < 6; i++) seq.push(seq[i - 1] + seq[i - 2]); seq = seq.slice(1, 6); ex = '앞의 두 수를 더해요 (피보나치)'; } else { seq = [1, 3, 6, 10, 15, 21].slice(R(0, 1)).slice(0, 5); ex = '1, 2, 3, 4…씩 더해 가요 (삼각수)'; } ans = seq[4]; const o = numOpts(ans, [ans + 1, ans - 1, ans + 2, seq[3] * 2, seq[3] + (seq[3] - seq[2])]); return { text: seq.slice(0, 4).join(', ') + ', □', sub: '규칙을 찾아라', ...o, ex: `${ex} → ${ans}`, big: true }; } },
-  { w: 2, lv: [2, 4], f() { const h = R(1, 11), m = pick([0, 0, 30]); let ang = Math.abs(30 * h - 5.5 * m); if (ang > 180) ang = 360 - ang; if (ang % 1) return null; const o = numOpts(ang, [ang + 30, ang - 30, ang + 15, 360 - ang, ang * 2], '°'); return { text: `${h}시${m ? ' 30분' : ' 정각'}, 시침과 분침이 이루는 작은 각은?`, ...o, ex: `시계 한 칸은 30°. ${m ? '30분이면 시침이 15° 더 움직여요. ' : ''}답은 ${ang}°` }; } },
-  { w: 2, lv: [3, 4], f() { const r = R(1, 6), c = R(1, 6); const n = r + c, legs = 4 * r + 2 * c; const o = numOpts(r, [c, r + 1, r - 1, n - 1]); return { text: `닭과 토끼가 모두 ${n}마리, 다리는 ${legs}개. 토끼는 몇 마리?`, sub: '모두 닭이라고 생각해 봐요', ...o, ex: `모두 닭이면 다리 ${n * 2}개. 남는 ${legs - n * 2}개를 2개씩 토끼에게 → ${r}마리` }; } },
-  { w: 2, lv: [3, 4], f() { const me = R(6, 12), k = pick([3, 4, 5]); const mom = me * k; const o = numOpts(me, [me + 1, me - 1, me + 2, Math.round((me + mom) / k)]); return { text: `엄마 나이는 내 나이의 ${k}배, 둘의 나이 합은 ${me + mom}살. 나는 몇 살?`, ...o, ex: `나를 1칸이라 하면 엄마는 ${k}칸, 합 ${k + 1}칸 = ${me + mom} → 1칸 = ${me}` }; } },
+  { w: 2, lv: [2, 4], f() { const h = R(1, 11), m = pick([0, 0, 30]); let ang = Math.abs(30 * h - 5.5 * m); if (ang > 180) ang = 360 - ang; if (ang % 1) return null; const o = numOpts(ang, [ang + 30, ang - 30, ang + 15, 360 - ang, ang * 2], '°'); return { text: `${h}시${m ? ' 30분' : ''} 시침과 분침 사이 각은?`, ...o, ex: `시계 한 칸은 30°. ${m ? '30분이면 시침이 15° 더 움직여요. ' : ''}답은 ${ang}°` }; } },
+  { w: 2, lv: [3, 4], f() { const r = R(1, 6), c = R(1, 6); const n = r + c, legs = 4 * r + 2 * c; const o = numOpts(r, [c, r + 1, r - 1, n - 1]); return { text: `닭+토끼 ${n}마리, 다리 ${legs}개. 토끼는?`, sub: '모두 닭이라 생각해 봐요', ...o, ex: `모두 닭이면 다리 ${n * 2}개. 남는 ${legs - n * 2}개를 2개씩 토끼에게 → ${r}마리` }; } },
+  { w: 2, lv: [3, 4], f() { const me = R(6, 12), k = pick([3, 4, 5]); const mom = me * k; const o = numOpts(me, [me + 1, me - 1, me + 2, Math.round((me + mom) / k)]); return { text: `엄마는 나의 ${k}배, 합 ${me + mom}살. 나는?`, ...o, ex: `나를 1칸이라 하면 엄마는 ${k}칸, 합 ${k + 1}칸 = ${me + mom} → 1칸 = ${me}` }; } },
   { w: 2, lv: [3, 4], f() { const n = pick([4, 5, 6, 7, 8]); const ans = n * (n - 3) / 2; const nm = { 4: '사각형', 5: '오각형', 6: '육각형', 7: '칠각형', 8: '팔각형' }[n]; const o = numOpts(ans, [n, ans + 1, ans - 1, n * (n - 3), ans + n]); return { text: `${nm}의 대각선은 모두 몇 개?`, ...o, ex: `한 꼭짓점에서 ${n - 3}개씩, ${n}×${n - 3}÷2 = ${ans}` }; } },
-  { w: 2, lv: [2, 3], f() { const k = R(3, 9), N = pick([30, 40, 50, 60, 100]); const ans = Math.floor(N / k); const o = numOpts(ans, [ans + 1, ans - 1, ans + 2]); return { text: `1부터 ${N}까지 ${k}의 배수는 몇 개?`, ...o, ex: `${N}÷${k} = ${ans} … ${N % k}` }; } },
+  { w: 2, lv: [2, 3], f() { const k = R(3, 9), N = pick([30, 40, 50, 60, 100]); const ans = Math.floor(N / k); const o = numOpts(ans, [ans + 1, ans - 1, ans + 2]); return { text: `1~${N} 중 ${k}의 배수는 몇 개?`, ...o, ex: `${N}÷${k} = ${ans} … ${N % k}` }; } },
   { w: 2, lv: [2, 3], f() { const b = R(3, 9), q = R(5, 30), r = R(1, b - 1); const N = b * q + r; const o = numOpts(r, [r + 1, r - 1, b - r, q % b]); return { text: `${BQ.U.josa(N, '을')} ${BQ.U.josa(b, '로')} 나눈 나머지는?`, ...o, ex: `${b}×${q}=${b * q}, ${N}-${b * q}=${r}` }; } },
   { w: 2, lv: [2, 3], f() { const d = pick([5, 6, 7, 8, 9, 10, 12]); const a = R(1, d - 2), b = R(1, d - 1 - a); const o = numOpts(a + b, [a + b + 1, a + b - 1, a * b], `/${d}`); return { text: `${a}/${d} + ${b}/${d} = ?`, sub: '분모가 같은 분수', ...o, ex: `분자끼리 더해요: ${a}+${b}=${a + b}`, big: true }; } },
   { w: 2, lv: [2, 3], f() { const d = pick([3, 4, 5]), n = R(1, d - 1), whole = d * R(3, 8); const ans = whole / d * n; const o = numOpts(ans, [whole / d, ans + whole / d, whole - ans, ans + 1]); return { text: `${whole}의 ${n}/${BQ.U.josa(d, '은')} 얼마?`, ...o, ex: `${whole}÷${d}=${whole / d}, ×${n} = ${ans}` }; } },
   { w: 2, lv: [2, 3], f() { const h1 = R(1, 3), m1 = pick([15, 25, 35, 45, 50]), h2 = R(1, 2), m2 = pick([20, 30, 40, 55]); let tm = m1 + m2, th = h1 + h2; if (tm >= 60) { tm -= 60; th++; } const ans = `${th}시간 ${tm}분`; const wr = [`${h1 + h2}시간 ${m1 + m2 >= 60 ? m1 + m2 - 60 : m1 + m2 + 10}분`, `${th + 1}시간 ${tm}분`, `${h1 + h2}시간 ${m1 + m2}분`, `${th}시간 ${(tm + 10) % 60}분`].filter(x => x !== ans); return { text: `${h1}시간 ${m1}분 + ${h2}시간 ${m2}분 = ?`, ...txtOpts(ans, [...new Set(wr)]), ex: `분끼리 ${m1}+${m2}=${m1 + m2}분${m1 + m2 >= 60 ? ' = 1시간 ' + (m1 + m2 - 60) + '분' : ''} → ${ans}` }; } },
   { w: 2, lv: [3, 4], f() { const n = pick([10, 20, 30, 40, 50, 100]); const ans = n * (n + 1) / 2; const o = numOpts(ans, [ans + n, ans - n, n * n / 2, ans + 1]); return { text: `1 + 2 + 3 + … + ${n} = ?`, sub: '가우스처럼 짝을 지어 봐요', ...o, ex: `(1+${n})이 ${n / 2}쌍 → ${n + 1}×${n / 2} = ${ans}`, big: true }; } },
-  { w: 2, lv: [3, 4], f() { const n = R(4, 9); const ans = n * (n - 1) / 2; const o = numOpts(ans, [n * (n - 1), ans + 1, n * 2, ans - 1]); return { text: `${n}명이 서로 한 번씩 악수하면 모두 몇 번?`, ...o, ex: `${n}×${n - 1}÷2 = ${ans} (두 번 세지 않도록 ÷2)` }; } },
-  { w: 2, lv: [3, 4], f() { const d = pick([2, 3, 4, 5, 10]), k = R(4, 10); const L = d * k; const ans = k + 1; const o = numOpts(ans, [k, k - 1, k + 2]); return { text: `${L}m 길에 ${d}m 간격으로 나무를 심어요. 처음과 끝에도 심으면 몇 그루?`, sub: '함정 주의!', ...o, ex: `간격 ${k}개, 나무는 간격+1 = ${ans}그루` }; } },
-  { w: 1, lv: [4, 4], f() { const n = R(3, 7); const f = [1, 1]; for (let i = 2; i <= n; i++) f.push(f[i - 1] + f[i - 2]); const ans = f[n]; const o = numOpts(ans, [ans + 1, ans - 1, n * 2, f[n - 1] * 2]); return { text: `계단을 한 번에 1칸 또는 2칸씩 올라요. ${n}칸 계단을 오르는 방법은 몇 가지?`, ...o, ex: `1칸:1, 2칸:2, 3칸:3, 4칸:5 … 앞의 두 수를 더해요 → ${ans}` }; } },
+  { w: 2, lv: [3, 4], f() { const n = R(4, 9); const ans = n * (n - 1) / 2; const o = numOpts(ans, [n * (n - 1), ans + 1, n * 2, ans - 1]); return { text: `${n}명이 서로 한 번씩 악수. 모두 몇 번?`, ...o, ex: `${n}×${n - 1}÷2 = ${ans} (두 번 세지 않도록 ÷2)` }; } },
+  { w: 2, lv: [3, 4], f() { const d = pick([2, 3, 4, 5, 10]), k = R(4, 10); const L = d * k; const ans = k + 1; const o = numOpts(ans, [k, k - 1, k + 2]); return { text: `${L}m 길, ${d}m마다 나무 (양 끝 포함). 몇 그루?`, sub: '함정 주의!', ...o, ex: `간격 ${k}개, 나무는 간격+1 = ${ans}그루` }; } },
+  { w: 1, lv: [4, 4], f() { const n = R(3, 7); const f = [1, 1]; for (let i = 2; i <= n; i++) f.push(f[i - 1] + f[i - 2]); const ans = f[n]; const o = numOpts(ans, [ans + 1, ans - 1, n * 2, f[n - 1] * 2]); return { text: `${n}칸 계단을 1칸·2칸씩 오르는 방법 수는?`, ...o, ex: `1칸:1, 2칸:2, 3칸:3, 4칸:5 … 앞의 두 수를 더해요 → ${ans}` }; } },
   { w: 1, lv: [3, 4], f() { const n = R(3, 9); const ans = n * n; const o = numOpts(ans, [ans + n, ans - 1, n * (n + 1), 2 * n]); return { text: `1 + 3 + 5 + … (홀수 ${n}개) = ?`, ...o, ex: `홀수 n개의 합은 n×n → ${ans}`, big: true }; } },
   { w: 2, lv: [1, 3], f() { const items = [['정육면체의 모서리는 몇 개?', 12, [8, 6, 10]], ['정육면체의 꼭짓점은 몇 개?', 8, [6, 12, 4]], ['정육면체의 면은 몇 개?', 6, [8, 4, 12]], ['삼각형 세 각의 합은 몇 도?', 180, [360, 90, 270]], ['사각형 네 각의 합은 몇 도?', 360, [180, 400, 270]], ['정오각형의 한 각은 몇 도?', 108, [100, 120, 72]], ['정육각형의 한 각은 몇 도?', 120, [108, 135, 60]], ['삼각뿔의 모서리는 몇 개?', 6, [4, 8, 5]], ['직각은 몇 도?', 90, [180, 60, 45]]]; const [q, a, w] = pick(items); return { text: q, ...txtOpts(String(a), w.map(String)), ex: `${q.replace(/는 몇.*|은 몇.*/, '')}: ${a}` }; } },
-  { w: 2, lv: [2, 4], f() { const n = R(100, 999); const s = String(n).split('').reduce((x, y) => x + +y, 0); const o = numOpts(s, [s + 1, s - 1, s + 2]); return { text: `${n}의 각 자리 숫자를 모두 더하면?`, ...o, ex: String(n).split('').join('+') + `=${s}` }; } },
-  { w: 2, lv: [2, 4], f() { const price = pick([350, 450, 650, 750, 1200, 1350]), cnt = R(2, 4), pay = Math.ceil(price * cnt / 1000) * 1000 + (Math.random() < .4 ? 1000 : 0); const ans = pay - price * cnt; const o = numOpts(ans, [ans + 100, ans - 100, ans + 1000, pay - price], '원'); return { text: `${price}원짜리 과자 ${cnt}개를 사고 ${pay}원을 냈어요. 거스름돈은?`, ...o, ex: `${price}×${cnt}=${price * cnt}, ${pay}-${price * cnt}=${ans}` }; } },
-  { w: 1, lv: [3, 4], f() { const a = R(70, 95), b = R(70, 95), c = R(70, 95); const s = a + b + c; const t = Math.ceil(s / 3); const d = t * 3 - s + R(0, 0); const ans = t * 3 - (a + b) ; if (ans > 100 || ans < 0) return null; const o = numOpts(ans, [ans + 3, ans - 3, t, ans + 1]); return { text: `시험 두 번 ${a}점, ${b}점. 세 번째에 몇 점을 받아야 평균이 ${t}점?`, ...o, ex: `세 시험 합이 ${t}×3=${t * 3} → ${t * 3}-${a}-${b}=${ans}` }; } },
+  { w: 2, lv: [2, 4], f() { const n = R(100, 999); const s = String(n).split('').reduce((x, y) => x + +y, 0); const o = numOpts(s, [s + 1, s - 1, s + 2]); return { text: `${n}의 각 자리 숫자의 합은?`, ...o, ex: String(n).split('').join('+') + `=${s}` }; } },
+  { w: 2, lv: [2, 4], f() { const price = pick([350, 450, 650, 750, 1200, 1350]), cnt = R(2, 4), pay = Math.ceil(price * cnt / 1000) * 1000 + (Math.random() < .4 ? 1000 : 0); const ans = pay - price * cnt; const o = numOpts(ans, [ans + 100, ans - 100, ans + 1000, pay - price], '원'); return { text: `${price}원 × ${cnt}개, ${pay}원 냄. 거스름돈?`, ...o, ex: `${price}×${cnt}=${price * cnt}, ${pay}-${price * cnt}=${ans}` }; } },
+  { w: 1, lv: [3, 4], f() { const a = R(70, 95), b = R(70, 95), c = R(70, 95); const s = a + b + c; const t = Math.ceil(s / 3); const d = t * 3 - s + R(0, 0); const ans = t * 3 - (a + b) ; if (ans > 100 || ans < 0) return null; const o = numOpts(ans, [ans + 3, ans - 3, t, ans + 1]); return { text: `${a}점, ${b}점, □점의 평균이 ${t}점. □는?`, ...o, ex: `세 시험 합이 ${t}×3=${t * 3} → ${t * 3}-${a}-${b}=${ans}` }; } },
 ];
 
 /* ───────── 초등 4학년 과학 (개념 + 영재형 추론) ───────── */
@@ -558,13 +592,13 @@ const SCI = [
   [3, '낙타 혹 속에 주로 들어 있는 것은?', '지방', ['물', '뼈', '공기'], '지방을 에너지로 써요.'],
 ];
 const SCIGEN = [
-  { lv: [2, 4], f() { const a = pick([20, 30, 40]), d1 = pick([1, 2, 3]), b = pick([10, 15, 20, 30, 60].filter(x => (a * d1) % x === 0 && x !== a)); if (!b) return null; const x = a * d1 / b; const o = numOpts(x, [d1, x + 1, x * 2, Math.max(1, x - 1)], 'm'); return { text: `시소 왼쪽 ${d1}m에 ${a}kg 친구, 오른쪽에 ${b}kg 친구가 앉아요. 수평이 되려면 오른쪽 친구는 받침점에서 몇 m?`, ...o, ex: `${a}×${d1} = ${b}×□ → □=${x}` }; } },
-  { lv: [1, 3], f() { const k = pick([2, 3, 4]), w = pick([20, 30, 40, 50]); const ans = k * w / 10; const o = numOpts(ans, [ans + k, ans - k, w / 10, k * 2], 'cm'); return { text: `용수철에 10g을 달면 ${k}cm 늘어나요. ${w}g을 달면?`, ...o, ex: `${w}g은 10g의 ${w / 10}배 → ${k}×${w / 10}=${ans}cm` }; } },
-  { lv: [2, 4], f() { const t = R(2, 6); const ans = 340 * t; const o = numOpts(ans, [340, ans + 340, ans - 340, 300 * t], 'm'); return { text: `번개를 보고 ${t}초 뒤 천둥소리가 들렸어요. 소리가 1초에 340m 간다면 번개는 몇 m 떨어져 있을까?`, ...o, ex: `340×${t} = ${ans}m (빛은 거의 바로 와요)` }; } },
-  { lv: [2, 4], f() { const s = pick([2, 3]), tree = pick([4, 5, 6]) * s; const ans = tree / s; const o = numOpts(ans, [tree, ans + 1, ans * 2, s], 'm'); return { text: `1m 막대의 그림자가 ${s}m일 때, 나무 그림자가 ${tree}m라면 나무 높이는?`, ...o, ex: `그림자가 키의 ${s}배 → ${tree}÷${s}=${ans}m` }; } },
-  { lv: [3, 4], f() { const m = pick([20, 30]), h = pick([1, 2]); const n = 2 ** (60 * h / m); const o = numOpts(n, [n / 2, n * 2, 60 * h / m, n + 2], '마리'); return { text: `세균 1마리가 ${m}분마다 2배로 늘어나요. ${h}시간 뒤에는 몇 마리?`, ...o, ex: `${60 * h / m}번 2배 → 2를 ${60 * h / m}번 곱하면 ${n}` }; } },
-  { lv: [2, 4], f() { const h = R(1, 5); const real = 12 - h; const o = numOpts(real, [h, real + 1, 12 - h + 2, 6], '시'); return { text: `거울에 비친 벽시계가 ${h}시 정각처럼 보여요. 실제 시각은?`, ...o, ex: `거울은 좌우가 바뀌어요: 12-${h}=${real}시` }; } },
-  { lv: [1, 3], f() { const a = pick([20, 30, 40, 50, 60]); const o = numOpts(a, [90 - a, 180 - a, a + 10], '°'); return { text: `거울에 빛이 ${a}°로 들어가면(입사각) 반사각은?`, ...o, ex: '입사각 = 반사각' }; } },
+  { lv: [2, 4], f() { const a = pick([20, 30, 40]), d1 = pick([1, 2, 3]), b = pick([10, 15, 20, 30, 60].filter(x => (a * d1) % x === 0 && x !== a)); if (!b) return null; const x = a * d1 / b; const o = numOpts(x, [d1, x + 1, x * 2, Math.max(1, x - 1)], 'm'); return { text: `시소: 왼쪽 ${a}kg이 ${d1}m. 오른쪽 ${b}kg은 몇 m에 앉아야 수평?`, ...o, ex: `${a}×${d1} = ${b}×□ → □=${x}` }; } },
+  { lv: [1, 3], f() { const k = pick([2, 3, 4]), w = pick([20, 30, 40, 50]); const ans = k * w / 10; const o = numOpts(ans, [ans + k, ans - k, w / 10, k * 2], 'cm'); return { text: `10g에 ${k}cm 늘어나는 용수철, ${w}g이면?`, ...o, ex: `${w}g은 10g의 ${w / 10}배 → ${k}×${w / 10}=${ans}cm` }; } },
+  { lv: [2, 4], f() { const t = R(2, 6); const ans = 340 * t; const o = numOpts(ans, [340, ans + 340, ans - 340, 300 * t], 'm'); return { text: `번개 ${t}초 뒤 천둥. 소리는 1초에 340m. 거리는?`, ...o, ex: `340×${t} = ${ans}m (빛은 거의 바로 와요)` }; } },
+  { lv: [2, 4], f() { const s = pick([2, 3]), tree = pick([4, 5, 6]) * s; const ans = tree / s; const o = numOpts(ans, [tree, ans + 1, ans * 2, s], 'm'); return { text: `1m 막대 그림자 ${s}m, 나무 그림자 ${tree}m. 나무 높이?`, ...o, ex: `그림자가 키의 ${s}배 → ${tree}÷${s}=${ans}m` }; } },
+  { lv: [3, 4], f() { const m = pick([20, 30]), h = pick([1, 2]); const n = 2 ** (60 * h / m); const o = numOpts(n, [n / 2, n * 2, 60 * h / m, n + 2], '마리'); return { text: `세균 1마리가 ${m}분마다 2배. ${h}시간 뒤엔?`, ...o, ex: `${60 * h / m}번 2배 → 2를 ${60 * h / m}번 곱하면 ${n}` }; } },
+  { lv: [2, 4], f() { const h = R(1, 5); const real = 12 - h; const o = numOpts(real, [h, real + 1, 12 - h + 2, 6], '시'); return { text: `거울 속 시계가 ${h}시. 진짜 시각은?`, ...o, ex: `거울은 좌우가 바뀌어요: 12-${h}=${real}시` }; } },
+  { lv: [1, 3], f() { const a = pick([20, 30, 40, 50, 60]); const o = numOpts(a, [90 - a, 180 - a, a + 10], '°'); return { text: `입사각 ${a}°이면 반사각은?`, ...o, ex: '입사각 = 반사각' }; } },
 ];
 
 /* ───────── 초등 4학년 영단어 철자 (말은 잘하지만 철자가 헷갈리는 아이용) ───────── */
@@ -640,7 +674,7 @@ BQ.makeQ = function (grade, L, subjects) {
       const s = pick(subs);
       q = s === 'math' ? fromList(M4, L, 'math') : s === 'sci' ? sciQ(L) : engQ(L);
     }
-    if (q && q.opts && q.opts.includes(q.ans) && new Set(q.opts).size === q.opts.length) return q;
+    if (q && q.opts && q.opts.includes(q.ans) && new Set(q.opts).size === q.opts.length) { if ((q.text + (q.sub || '')).length > 34 && t < 3 && Math.random() < .6) continue; return q; }
   }
   return { text: '2 × 3 = ?', opts: ['6', '5', '8', '9'], ans: '6', cat: 'dan2', ex: '2×3=6' };
 };
@@ -1077,6 +1111,8 @@ class Session {
     this.team = 0; this.crystal = 0; this.raidOut = {}; this.raidIn = {}; this.raidDead = new Set(); this.raidDone = new Set(); this.lastPartnerCor = -1e9; this.immune = 0; this.pending = {}; this.others = []; this.ended = false; this.paused = false; this.gamePaused = false;
     this.wasBehind = false; this.lastHeal = {}; this.t = 0; this.inkT = 0;
     this.dmul = { 1: 1, 2: 1.25, 3: 1.6 }[this.me.diff] || 1;
+    this.hardMul = { 1: 1, 2: 1.35, 3: 2 }[this.me.diff] || 1;
+    this.QT = this.me.grade === 1 ? 25 : 20; this.PT = 70; this.FIRST = 30; this.phase = 'play'; this.phaseT = this.FIRST; this.round = 0; this.prevBest = 0; this.cardQ = []; this.rnd = { cor: 0, wr: 0, gems: 0, best: 0 }; this.lastRnd = null;
     this.bot = o.botLv ? new Bot(o.botLv, R(0, 9)) : null;
     if (this.bot && this.match === 'solo') this.match = 'vs';
     this.cv = $('cv'); this.g = this.cv.getContext('2d');
@@ -1099,7 +1135,7 @@ class Session {
     $('h-name').textContent = this.me.name; BQ.drawAvatarTo($('h-av'), this.me.av, 3);
     $('emotes').classList.toggle('hidden', !(this.net));
     $('emotes').onclick = e => { const b = e.target.closest('button[data-e]'); if (b) { BQ.NET.send('emo', { t: b.dataset.e, from: this.me.name }); this.toast(`나: ${b.dataset.e}`, 'me'); } };
-    $('pop').classList.add('hidden'); $('q-cards').classList.add('hidden'); $('fx').innerHTML = '';
+    $('pop').classList.add('hidden'); $('q-cards').classList.add('hidden'); if ($('q-cards').nextElementSibling !== $('q-text') && $('q-text')) $('quiz').insertBefore($('q-cards'), $('q-text')); $('fx').innerHTML = '';
     $('teambar').classList.toggle('hidden', this.match !== 'coop'); this.chal = null; this.renderChal();
   }
   resize() {
@@ -1113,8 +1149,8 @@ class Session {
     this.scale = this.cv.width / 960;
   }
   start() {
-    this.nextQ(); this.lastT = now(); this.renderActs(true); this.resize();
-    this.banner(BQ.MODE_NAME[this.mode], this.match === 'coop' ? '협동! 함께 힘을 모아요' : this.match === 'vs' ? '대결! 문제를 풀어 힘을 모아요' : '문제를 풀어 힘을 모아요', '#ffd23f');
+    this.lastT = now(); this.nextQ(); this.renderActs(true); this.enterPlay(true); this.resize();
+    if (0) this.banner(BQ.MODE_NAME[this.mode], this.match === 'coop' ? '협동! 함께 힘을 모아요' : this.match === 'vs' ? '대결! 문제를 풀어 힘을 모아요' : '문제를 풀어 힘을 모아요', '#ffd23f');
     const loop = () => { if (this.ended) return; this.raf = requestAnimationFrame(loop); const t = now(); const dt = Math.min(.05, (t - this.lastT) / 1000); this.lastT = t; if (!this.paused) this.tick(dt); this.draw(); };
     loop();
   }
@@ -1123,6 +1159,7 @@ class Session {
   tick(dt) {
     this.t += dt;
     if (!this.gamePaused) this.game.update(dt);
+    if (!this.roundEnding && !(this.cardOpen && this.phase === 'quiz') && !this.gamePaused) { this.phaseT -= dt; if (this.phase === 'play' && this.phaseT <= 5 && !this._warned) { this._warned = true; this.toast('5초 뒤 골든 타임! 정답 보상 2배', 'chain'); BQ.SFX.play('alarm'); } if (this.phaseT <= 0) { if (this.phase === 'quiz') this.endQuiz(); else if (!this.cardOpen) this.startQuiz(); } }
     this.timeLeft -= dt;
     if (this.bot) this.bot.tick(dt, this);
     this._acc = (this._acc || 0) + dt;
@@ -1149,14 +1186,14 @@ class Session {
     $('q-opts').innerHTML = q.opts.map((o, i) => `<button class="opt ${cols[i]}${o.length > 14 ? ' sm' : ''}" data-i="${i}"><span class="k">${i + 1}</span><span class="t">${esc(o)}</span></button>`).join('');
   }
   answer(i, btn) {
-    if (this.lockUntil || this.ended || this.paused || this._answering) return;
+    if (this.lockUntil || this.ended || this.paused || this._answering || this.roundEnding) return;
     BQ.SFX.unlock(); const q = this.q; const ok = q.opts[i] === q.ans; const dtA = (now() - this.qT) / 1000;
     const c = this.cats[q.cat] || [0, 0]; c[ok ? 0 : 1]++; this.cats[q.cat] = c;
     this.recent = [...this.recent, ok ? 1 : 0].slice(-6);
     if (ok) {
       this._answering = true; btn.classList.add('right'); this.correct++; if (dtA >= .6) this.fastest = Math.min(this.fastest, dtA);
       this.onCorrect(dtA);
-      setTimeout(() => { this._answering = false; if (!this.ended && !this.cardOpen) this.nextQ(); else if (this.cardOpen) this._qAfterCard = true; }, 380);
+      setTimeout(() => { this._answering = false; if (!this.ended) this.nextQ(); }, 380);
     } else {
       btn.classList.add('wrong'); this.wrong++;
       $('q-opts').querySelectorAll('button').forEach(b => { if (q.opts[+b.dataset.i] === q.ans) b.classList.add('right'); });
@@ -1173,10 +1210,10 @@ class Session {
     let hi5 = false;
     if (this.match === 'coop' && this.others.length && now() - this.lastPartnerCor < 6000) { hi5 = true; this.highfives++; this.addCrystal(1); this.lastPartnerCor = -1e9; this.banner('하이파이브!', '둘이 동시에 정답! 보상 1.5배 + 우정 결정', '#2ec4b6'); this.log('hi5', { with: this.others[0].name }); }
     const mul = (1 + Math.min(this.chain, 20) * .08) * this.cb * (fast ? 1.2 : 1) * (hi5 ? 1.5 : 1);
-    let gain = Math.round(10 * mul * this.dmul);
+    const rush = this.phase === 'quiz'; let gain = Math.round(10 * mul * this.dmul * (rush ? 2 : 1));
     if (this.cb > 1.35 && this.t - this.lastJack > 50 && Math.random() < .3) { this.lastJack = this.t; const j = 40 + Math.round((this.gapScore() || 0) * .05); gain += j; this.addScore(Math.round((this.gapScore() || 0) * .08)); this.banner('행운의 별똥별!', `역전의 기회! 보석 +${j}`, '#ffd23f'); this.log('jackpot', { n: j }); }
-    this.addGems(gain); this.addScore(20 + Math.min(this.chain, 25) * 4);
-    this.floatQ(`+${gain}`, fast ? '번개 정답!' : '');
+    this.addGems(gain); this.addScore((20 + Math.min(this.chain, 25) * 4) * (rush ? 2 : 1)); if (rush) { this.rnd.cor++; this.rnd.gems += gain; this.rnd.best = Math.max(this.rnd.best, this.chain); }
+    this.floatQ(`+${gain}`, rush ? '골든 ×2!' : fast ? '번개 정답!' : '게임 중 정답!');
     BQ.SFX.play(this.chain >= 3 ? 'chain' : 'ok');
     if (this.match === 'coop') this.coopCorrect(gain);
     if (this.net) BQ.NET.send('cor', { ch: this.chain });
@@ -1184,23 +1221,70 @@ class Session {
     // 체인 이정표
     const c = this.chain;
     if (c === 3) this.toast('3연속! 불꽃 콤보 시작', 'chain');
-    if (c === 5 || c === 15 || c === 25) { this.banner(`${c}연속 정답!`, '보물 카드 획득', '#ff8fab'); this.log('chain', { n: c }); return this.offerCards(true); }
+    if (c === 5 || c === 15 || c === 25) { this.banner(`${c}연속 정답!`, '보물 카드 획득', '#ff8fab'); this.log('chain', { n: c }); if (rush) { if (this.cardQ.length < 3) this.cardQ.push(true); } else this.offerCards(true); return; }
     if (c === 10 || c === 20 || c === 30) { this.banner(`${c}연속! 전설 콤보`, '전설 보상이 나타났다', '#ffd23f'); this.log('chain', { n: c }); this.addGems(40); this.game.bonus && this.game.bonus('legend'); return; }
     const p = .2 + Math.min(c, 10) * .02 + (this.cb - 1) * .3;
-    if (Math.random() < p) this.offerCards(false);
+    if (rush) { if (Math.random() < p && this.cardQ.length < 2) { this.cardQ.push(false); this.toast('보물 카드 획득! 골든 타임이 끝나면 열어요', 'chain'); } }
+    else if (Math.random() < p * .6) this.offerCards(false);
   }
   onWrong(q) {
     if (this.chal) { const c = this.chal; this.chal = null; c.fail(); this.renderChal(); }
     const lost = this.chain;
     if (this.charm > 0 && lost >= 3) { this.charm--; this.toast('체인 부적이 실수를 막아줬다! 연속 기록 유지', 'up'); }
     else { if (lost >= 5) this.log('brk', { n: lost }); this.chain = 0; }
-    BQ.SFX.play('bad');
-    const ms = this.me.grade === 1 ? 2500 : 3000; this.lockUntil = now() + ms;
+    BQ.SFX.play('bad'); this.rnd.wr++;
+    const ms = this.me.grade === 1 ? 2000 : 2500; this.lockUntil = now() + ms;
     $('q-lockex').textContent = q.ex || ''; $('q-lockans').textContent = '정답: ' + q.ans; $('q-lock').classList.remove('hidden');
-    this.game.penalty && this.game.penalty();
   }
   challenge(n, name, ok, fail) { this.chal = { need: n, got: 0, name, ok, fail }; this.banner('합성 도전!', `${name}: ${n}문제 연속으로 맞혀요`, '#ff006e'); this.renderChal(); this.renderActs(true); }
   renderChal() { let el = $('q-chal'); if (!el) { el = document.createElement('div'); el.id = 'q-chal'; $('quiz').insertBefore(el, $('q-text')); } if (!this.chal) { el.className = 'hidden'; el.innerHTML = ''; return; } el.className = 'qchal'; el.innerHTML = `<b>${esc(this.chal.name)} 도전</b> <span>${'●'.repeat(this.chal.got)}${'○'.repeat(this.chal.need - this.chal.got)}</span> <small>틀리면 실패, 다시 도전 가능</small>`; }
+  tiers() { return [3, 5, 7]; }
+  setPhaseUI() { $('scr-game').dataset.phase = this.phase; requestAnimationFrame(() => this.resize()); }
+  startQuiz(first) {
+    if (this.ended) return; this.round++; this.phase = 'quiz'; this.phaseT = this.QT; this.roundEnding = false; this.rnd = { cor: 0, wr: 0, gems: 0, best: 0 };
+    this.game.onQuizStart && this.game.onQuizStart(); this.setPhaseUI(); this.hud();
+    $('rh-title').textContent = `골든 타임 ${this.round} · 보상 2배`;
+    BQ.SFX.play('card'); this.toast(`골든 타임! ${this.QT}초 동안 정답 보상 2배 (게임은 계속돼요)`, 'chain');
+  }
+  endQuiz() {
+    if (this.roundEnding || this.ended) return; this.roundEnding = true; this.lockUntil = 0; $('q-lock').classList.add('hidden');
+    const n = this.rnd.cor, T = this.tiers(), tier = n >= T[2] ? 3 : n >= T[1] ? 2 : n >= T[0] ? 1 : 0;
+    const bonus = Math.round([0, 20, 45, 90][tier] * this.dmul); const rec = this.round > 1 && n > this.prevBest;
+    this.addGems(bonus + (rec ? 30 : 0)); if (tier >= 2 && this.cardQ.length < 4) this.cardQ.push(tier === 3);
+    this.lastRnd = { ...this.rnd, tier, bonus, rec, prev: this.prevBest }; this.prevBest = Math.max(this.prevBest, n);
+    const medal = ['', '동메달', '은메달', '금메달'][tier];
+    this.toast(`${medal || '골든 타임 끝'} · 맞힌 문제 ${n}개 · 보석 +${this.rnd.gems + bonus + (rec ? 30 : 0)}${rec ? ' · 내 신기록!' : ''}`, tier ? 'up' : '');
+    BQ.SFX.play(tier >= 2 ? 'win' : 'coin'); if (tier === 3) this.log('chain', { n: Math.max(10, this.rnd.best) });
+    const cards = this.cardQ.splice(0, 4);
+    const next = () => { if (this.ended) return; if (cards.length) this.offerCards(cards.shift(), next); else this.enterPlay(); };
+    setTimeout(next, 300);
+  }
+  enterPlay() {
+    if (this.ended) return; const first = arguments[0] === true; this.roundEnding = false; this.phase = 'play'; this.phaseT = first ? this.FIRST : this.PT; this._warned = false; this.lastT = now();
+    this.setPhaseUI(); this.renderActs(true); if (!first) this.game.onPlayStart && this.game.onPlayStart(this.lastRnd || { cor: 0 });
+    if (first) this.banner(BQ.MODE_NAME[this.mode], '게임하면서 옆의 문제를 풀어요! 맞히면 바로 보석과 힘이 생겨요', '#ffd23f');
+  }
+  renderRound() {
+    const r = this.lastRnd || { cor: 0, gems: 0, best: 0, tier: 0, bonus: 0 }, T = this.tiers();
+    const medal = ['메달 없음', '동메달', '은메달', '금메달'][r.tier];
+    $('q-round').innerHTML = `<h3>게임 시간!</h3><div class="medal t${r.tier}">${medal} · 맞힌 문제 ${r.cor}개${r.rec ? ' · 신기록!' : ''}</div><div class="rs"><div><b>+${r.gems + r.bonus + (r.rec ? 30 : 0)}</b><small>받은 보석</small></div><div><b>${r.best}</b><small>최고 연속</small></div><div><b>${this.prevBest}</b><small>내 최고 기록</small></div></div><div class="nextq">다음 문제 라운드까지<b id="rp-next">${Math.ceil(this.phaseT)}</b></div><button class="btn coral" id="rp-go">지금 바로 문제 풀기</button><p class="tip">메달 기준: 동 ${T[0]} · 은 ${T[1]} · 금 ${T[2]}개. 은메달부터 보물 카드!</p>`;
+    $('rp-go').onclick = () => { if (this.phase === 'play') { BQ.SFX.unlock(); this.startQuiz(); } };
+  }
+  /* 운명의 문제: 게임 중 이벤트 — 맞히면 이득, 틀리면 손해 */
+  eventQuiz(o) {
+    let q, k = 0; do { q = BQ.makeQ(this.me.grade, this.level(), this.me.subs); k++; } while (this.lastQ.includes(q.text + q.sub) && k < 12);
+    this.gamePaused = true; this._popOpen = true; this._popAt = now(); const pop = $('pop'); pop.className = 'evq'; const T = o.time || 20; let left = T, done = false;
+    pop.innerHTML = `<div class="evh"><b>${esc(o.title)}</b><p>${esc(o.story)}</p><div class="evx"><span class="g">맞히면: ${esc(o.good)}</span><span class="b">틀리면: ${esc(o.bad)}</span></div></div><div class="evq-q${q.big ? ' big' : ''}">${esc(q.text)}</div><div class="evq-s">${esc(q.sub || '')}</div><div class="evopts">${q.opts.map((x, i) => `<button class="opt c${i + 1}${x.length > 14 ? ' sm' : ''}" data-i="${i}">${esc(x)}</button>`).join('')}</div><div class="evbar"><i id="evbar"></i></div>`;
+    const finish = ok => {
+      if (done) return; done = true; clearInterval(iv);
+      const c = this.cats[q.cat] || [0, 0]; c[ok ? 0 : 1]++; this.cats[q.cat] = c;
+      if (ok) { this.correct++; this.chain++; this.bestChain = Math.max(this.bestChain, this.chain); this.addScore(40); BQ.SFX.play('chest'); } else { this.wrong++; this.chain = 0; BQ.SFX.play('bad'); }
+      pop.innerHTML = `<div class="evres ${ok ? 'g' : 'b'}"><b>${ok ? '정답! 성공!' : '아쉬워요…'}</b><p>${esc(ok ? o.good : o.bad)}</p>${ok ? '' : `<p class="evans">정답: ${esc(q.ans)} · ${esc(q.ex || '')}</p>`}</div>`;
+      setTimeout(() => { pop.className = 'hidden'; pop.innerHTML = ''; this._popOpen = false; this.gamePaused = false; o.onDone(ok); }, ok ? 1500 : 2600);
+    };
+    pop.onclick = e => { if (now() - this._popAt < 380) return; const b = e.target.closest('button[data-i]'); if (b) { b.classList.add(q.opts[+b.dataset.i] === q.ans ? 'right' : 'wrong'); finish(q.opts[+b.dataset.i] === q.ans); } };
+    const iv = setInterval(() => { if (this.ended) { clearInterval(iv); return; } if (this.paused) return; left -= .1; const bar = $('evbar'); if (bar) bar.style.width = Math.max(0, left / T * 100) + '%'; if (left <= 0) finish(false); }, 100);
+  }
   floatQ(t, sub) { const f = document.createElement('div'); f.className = 'qfloat'; f.innerHTML = `<b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}<svg><use href="#i-gem"/></svg>`; $('quiz').appendChild(f); setTimeout(() => f.remove(), 900); }
   /* ───── 자원 ───── */
   addGems(n) { this.gems = Math.max(0, Math.round(this.gems + n)); }
@@ -1242,24 +1326,23 @@ class Session {
     return w;
   }
   drawCard(w) { const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = Math.random() * tot; for (const [k, v] of Object.entries(w)) { r -= v; if (r <= 0) return k; } return 'gems'; }
-  offerCards(gold) {
-    if (this.cardOpen) return; this.cardOpen = true; BQ.SFX.play('card');
+  offerCards(gold, done) {
+    if (this.cardOpen) { done && done(); return; } this.cardOpen = true; BQ.SFX.play('card');
     const w = this.deck(); if (gold) w.dud = 0;
     const cards = [0, 1, 2].map(() => this.drawCard(w));
     const box = $('q-cards'); box.classList.remove('hidden');
     const label = k => k === 'send' ? (BQ.modes[this.mode].sendName || '몬스터 택배') : k === 'power' ? (BQ.modes[this.mode].powerName || '필살기') : k === 'dud' ? pick(DUDS) : CARD[k].nm;
     const names = cards.map(label);
-    box.innerHTML = `<p class="ctitle">${gold ? '황금 카드! 하나를 골라요' : '보물 카드! 하나를 골라요'}</p><div class="crow">${cards.map((k, i) => `<button class="qcard" data-c="${i}"><span class="back"></span><span class="front" style="--cc:${CARD[k].c}"><b>${esc(names[i])}</b><small>${esc(this.cardDesc(k))}</small></span></button>`).join('')}</div>`;
-    let done = false;
+    box.innerHTML = `<p class="ctitle">${gold ? '황금 카드' : '보물 카드'} · 하나 톡! (문제는 계속 풀어도 돼요)</p><div class="crow">${cards.map((k, i) => `<button class="qcard" data-c="${i}" style="--cc:${CARD[k].c}"><b>${esc(names[i])}</b><small>${esc(this.cardDesc(k))}</small></button>`).join('')}</div>`;
+    let picked = false; const at = now();
     const choose = i => {
-      if (done) return; done = true; clearTimeout(this._cardT);
-      const btns = box.querySelectorAll('.qcard'); btns[i].classList.add('flip', 'mine');
-      setTimeout(() => btns.forEach((b, j) => j !== i && b.classList.add('flip', 'other')), 450);
+      if (picked) return; picked = true; clearTimeout(this._cardT);
+      box.querySelectorAll('.qcard').forEach((b, j) => b.classList.add(j === i ? 'mine' : 'other'));
       this.applyCard(cards[i], names[i]);
-      setTimeout(() => { box.classList.add('hidden'); box.innerHTML = ''; this.cardOpen = false; if (this._qAfterCard) { this._qAfterCard = false; this.nextQ(); } }, 1500);
+      setTimeout(() => { box.classList.add('hidden'); box.innerHTML = ''; this.cardOpen = false; done && done(); }, 350);
     };
-    box.onclick = e => { const b = e.target.closest('.qcard'); if (b) choose(+b.dataset.c); };
-    this._cardT = setTimeout(() => choose(R(0, 2)), 7000);
+    box.onclick = e => { if (now() - at < 250) return; const b = e.target.closest('.qcard'); if (b) choose(+b.dataset.c); };
+    this._cardT = setTimeout(() => { const pri = ['big', 'hack', 'power', 'gems', 'swap', 'send', 'gift', 'team', 'heal', 'shield', 'charm', 'ink', 'dud']; let bi = 0; cards.forEach((k, j) => { if (pri.indexOf(k) < pri.indexOf(cards[bi])) bi = j; }); choose(bi); }, 7000);
   }
   cardDesc(k) {
     return { gems: '보석 +25', big: '내 보석 두 배 (최대 +150)', hack: '1등의 보석 20%를 슬쩍', send: '상대에게 몬스터 한 무리', ink: '상대 화면에 먹물 5초', shield: '다음 공격 1번 막기', power: '화면의 적을 한 번에 공격', charm: '실수 1번 연속 기록 지켜줌', dud: '아무 일도 없었다…', swap: '1등과 보석을 통째로 교환!', gift: '짝꿍 +20, 나도 +10', team: '합체 게이지 +35', heal: '짝꿍을 구해줘요' }[k];
@@ -1393,6 +1476,8 @@ class Session {
     const c20 = Math.min(20, this.chain); $('cb-fill').style.width = (c20 / 20 * 100) + '%'; document.querySelectorAll('.cbt b').forEach(b => b.classList.toggle('got', this.chain >= parseInt(b.textContent)));
     const nx = [3, 5, 10, 15, 20, 25, 30].find(m => m > this.chain); $('cb-next').textContent = this.chain ? `${this.chain}연속 중! 다음 보상까지 ${nx - this.chain}문제` : '연속으로 맞히면 보상이 커지고 보물 카드가 나와요'; $('h-chainbox').dataset.lv = this.chain >= 10 ? 3 : this.chain >= 5 ? 2 : this.chain >= 3 ? 1 : 0;
     const s = this.game.summary(); $('h-stage').textContent = `${s.stage}단계`;
+    const pt = Math.max(0, Math.ceil(this.phaseT)); $('h-phase').textContent = this.phase === 'quiz' ? `골든 타임 ${pt}초` : `골든 타임까지 ${Math.floor(pt / 60)}:${String(pt % 60).padStart(2, '0')}`; const qn = $('q-next'); if (qn) qn.textContent = this.phase === 'quiz' ? '' : `정답마다 보석 + 즉시 효과! · 골든 타임(보상 2배)까지 ${pt}초`;
+    if (this.phase === 'quiz') { $('rh-time').textContent = pt; $('rh-bar').style.width = Math.max(0, this.phaseT / this.QT * 100) + '%'; const T = this.tiers(), n = this.rnd.cor; $('rh-tiers').innerHTML = ['동', '은', '금'].map((m, i) => `<span class="t${i + 1}${n >= T[i] ? ' got' : ''}">${m} ${T[i]}개</span>`).join('') + `<span class="now">맞힌 문제 ${n}</span>`; }
     const tl = Math.max(0, Math.ceil(this.timeLeft)); $('h-time').textContent = `${Math.floor(tl / 60)}:${String(tl % 60).padStart(2, '0')}`; $('h-time').classList.toggle('warn', tl <= 30);
     const mul = (1 + Math.min(this.chain, 20) * .08) * this.cb; $('q-mul').textContent = `보상 ×${(mul * this.dmul).toFixed(1)}${this.dmul > 1 ? ` (난이도 ×${this.dmul})` : ''}${this.cb > 1.05 ? ' 역전 버프' : ''}${this.shield ? ' · 방패' : ''}${this.charm ? ' · 부적' : ''}`;
     $('q-mul').classList.toggle('boost', this.cb > 1.05);
@@ -1455,14 +1540,17 @@ const EN = {
   shroom: { nm: '버섯 치유사', hp: 70, sp: 44, col: '#f4a261', r: 15, heal: 7, sc: 12 },
   imp: { nm: '불도깨비', hp: 60, sp: 76, col: '#f94144', r: 14, fireImm: 1, sc: 10 },
   golem: { nm: '얼음골렘', hp: 240, sp: 27, col: '#a2d2ff', r: 21, armor: 6, slowImm: 1, sc: 25 },
+  bunny: { nm: '로켓 토끼', hp: 34, sp: 135, col: '#ffd6a5', r: 12, sc: 10 },
+  knight: { nm: '방패 기사', hp: 85, sp: 42, col: '#adb5bd', r: 17, mshield: .7, sc: 14 },
+  crystal: { nm: '수정 거북', hp: 120, sp: 34, col: '#b8c0ff', r: 18, res: { arcane: .25, zap: .25, ice: .5 }, sc: 14 },
   boss1: { nm: '킹 젤리', hp: 2200, sp: 20, col: '#40916c', r: 50, split: 'jelly', splitN: 4, boss: 1, sc: 300 },
   boss2: { nm: '용암 거북 대왕', hp: 7000, sp: 15, col: '#e85d04', r: 58, armor: 6, boss: 1, sc: 900 },
 };
 const STAGES = [
-  { types: ['slime', 'bat'], waves: 4 }, { types: ['slime', 'bat', 'turtle'], waves: 4 }, { types: ['slime', 'bird', 'turtle', 'bat'], waves: 4 },
-  { types: ['ghost', 'slime', 'bat', 'jelly'], waves: 5 }, { types: ['jelly', 'turtle', 'bird', 'ghost'], waves: 5, boss: 'boss1' },
-  { types: ['shroom', 'imp', 'turtle', 'bat'], waves: 5 }, { types: ['golem', 'imp', 'ghost', 'bird'], waves: 5 }, { types: ['jelly', 'shroom', 'golem', 'bat', 'bird'], waves: 5 },
-  { types: ['golem', 'imp', 'ghost', 'shroom', 'bird', 'jelly'], waves: 6 }, { types: ['golem', 'imp', 'ghost', 'shroom', 'bird', 'jelly', 'turtle'], waves: 6, boss: 'boss2' },
+  { types: ['slime', 'bat'], waves: 4 }, { types: ['slime', 'bat', 'turtle'], waves: 4 }, { types: ['slime', 'bunny', 'turtle', 'bird'], waves: 4 },
+  { types: ['ghost', 'knight', 'bat', 'jelly'], waves: 5 }, { types: ['jelly', 'knight', 'bird', 'ghost', 'bunny'], waves: 5, boss: 'boss1' },
+  { types: ['shroom', 'imp', 'crystal', 'bunny'], waves: 5 }, { types: ['golem', 'imp', 'ghost', 'knight', 'bird'], waves: 5 }, { types: ['crystal', 'shroom', 'golem', 'bunny', 'bird'], waves: 5 },
+  { types: ['golem', 'imp', 'ghost', 'knight', 'crystal', 'jelly'], waves: 6 }, { types: ['golem', 'imp', 'ghost', 'knight', 'crystal', 'bunny', 'shroom'], waves: 6, boss: 'boss2' },
 ];
 const BOSSES = [['젤리 대장 뭉치', 'slime', 900], ['박쥐 왕 끼끼', 'bat', 1100], ['바위 거북 장군', 'turtle', 1700], ['유령 백작 부우', 'ghost', 2200], ['킹 젤리', 'jelly', 2800], ['버섯 대마법사', 'shroom', 3500], ['얼음 골렘 왕', 'golem', 4400], ['불도깨비 대왕', 'imp', 5300], ['별빛 거인', 'golem', 6400], ['용암 거북 대왕', 'turtle', 8500]];
 const TW = {
@@ -1498,8 +1586,9 @@ const recipeOf = (a, b) => { const r = RECIPE.find(r => (r[0] === a && r[1] === 
 const UNLOCK = [['arrow', 'cannon', 'frost', 'mine'], ['flame'], ['tesla'], ['poison'], ['sniper'], ['wind'], ['arcane'], ['laser'], ['drum'], ['hole']];
 const RAINBOW = ['#ff595e', '#ff924c', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
 
+const HINT = { bat: '박쥐: 빨라요! 얼음탑으로 느리게', turtle: '돌거북: 단단해요. 독이나 마법으로!', bird: '풍선새: 하늘을 날아요. 대포·바람은 못 맞혀요', ghost: '유령: 화살·대포를 피해요. 마법·불·번개로!', jelly: '분열젤리: 터지면 둘로! 대포처럼 넓게 공격', shroom: '버섯 치유사: 친구를 치료해요. 먼저 잡아요', imp: '불도깨비: 불이 안 통해요', golem: '얼음골렘: 단단하고 안 느려져요. 독·마법으로', bunny: '로켓 토끼: 엄청 빨라요! 얼음·바람으로 막아요', knight: '방패 기사: 마법 방패! 화살·대포·불로 먼저 깨요', crystal: '수정 거북: 마법·번개가 잘 안 통해요. 대포·불로!' };
 function create(S) {
-  const st = { press: 1, wk: { prog: [], leaks: 0 }, stage: 0, lives: 20, towers: [], en: [], pr: [], fx: [], txt: [], wave: 0, spawnQ: [], spawnT: 0, waveT: 0, prep: 0, tiles: null, path: [], len: 0, speed: 1, stun: 0, sel: null, clearT: 0, kills: 0, t: 0, phase: 'prep', shake: 0, boss: null, placing: null, freeMerge: 0, found: new Set() };
+  const st = { seenE: new Set(), waveTypes: [], moving: null, press: 1, floor: 1, wk: { prog: [], leaks: 0 }, stage: 0, lives: 20, towers: [], en: [], pr: [], fx: [], txt: [], wave: 0, spawnQ: [], spawnT: 0, waveT: 0, prep: 0, tiles: null, path: [], len: 0, speed: 1, stun: 0, sel: null, clearT: 0, kills: 0, t: 0, phase: 'prep', shake: 0, boss: null, placing: null, freeMerge: 0, found: new Set() };
   const unlocked = () => UNLOCK.slice(0, st.stage + 1).flat();
   const key = () => 'td-' + st.stage;
   function loadStage(n) {
@@ -1517,16 +1606,16 @@ function create(S) {
       if (best) { t.gx = best[0]; t.gy = best[1]; t.x = t.gx * T + T / 2; t.y = t.gy * T + T / 2; placed.add(best.join(',')); } else t.lost = 1;
     }
     st.towers = st.towers.filter(t => !t.lost);
-    st.en = []; st.pr = []; st.wave = 0; st.phase = 'prep'; st.prep = n === S.startStage - 1 ? 20 : 8;
+    st.en = []; st.pr = []; st.wave = 0; st.phase = 'prep'; st.prep = n === S.startStage - 1 ? 10 : 8;
     S.stageReached(n + 1);
     const nu = UNLOCK[n].map(k => TW[k].nm).join(', ');
     S.banner(`${n + 1}단계 · ${STAGE_NM[n]}`, n === S.startStage - 1 ? `빨리 탑을 세워요! ${st.prep}초 뒤 시작` : `탑이 새 지도로 이사했어요 · 새 탑: ${nu}`, '#fff');
   }
   function posAt(d) { let i = 0; while (i < st.seg.length && d > st.seg[i]) { d -= st.seg[i]; i++; } if (i >= st.seg.length) { const p = st.path[st.path.length - 1]; return [p[0], p[1], 0]; } const a = st.path[i], b = st.path[i + 1]; const f = d / st.seg[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
   function spawn(type, extra = {}) {
-    const d = extra.d || EN[type]; const hm = (1 + st.stage * .55 + st.wave * .1 + (extra.hm || 0)) * st.press;
-    const e = { type, d, hp: d.hp * hm, max: d.hp * hm, dist: extra.dist || 0, slow: 0, slowT: 0, burn: 0, burnT: 0, poi: 0, poiT: 0, hold: 0, x: 0, y: 0, ang: 0, wob: Math.random() * 6 };
-    if (d.boss) { e.hp = e.max = d.hp * (S.isRaid() ? 1.6 : 1) * (.3 + .7 * st.press); }
+    const d = extra.d || EN[type]; const hm = (1 + st.stage * .55 + st.wave * .1 + (extra.hm || 0)) * st.press * S.hardMul;
+    const e = { type, d, sh: d.mshield ? d.hp * hm * d.mshield : 0, hp: d.hp * hm, max: d.hp * hm, dist: extra.dist || 0, slow: 0, slowT: 0, burn: 0, burnT: 0, poi: 0, poiT: 0, hold: 0, x: 0, y: 0, ang: 0, wob: Math.random() * 6 };
+    if (d.boss) { e.hp = e.max = d.hp * (S.isRaid() ? 1.6 : 1) * (.3 + .7 * st.press) * S.hardMul; }
     st.en.push(e); return e;
   }
   function spawnBoss() {
@@ -1538,9 +1627,10 @@ function create(S) {
   // 동적 난이도: 적이 너무 빨리 쓸리면 다음 물결이 세지고, 성이 뚫리면 조금 약해져요
   function adjustPress() {
     const w = st.wk, p = w.prog, avg = p.length ? p.reduce((a, b) => a + b, 0) / p.length : .5, old = st.press;
-    if (w.leaks > 0) st.press = Math.max(1, st.press * (1 - .06 * Math.min(w.leaks, 4)));
-    else if (p.length >= 3) st.press *= avg < .3 ? 1.25 : avg < .5 ? 1.14 : avg < .7 ? 1.06 : 1;
-    st.press = Math.min(15, st.press); st.wk = { prog: [], leaks: 0 };
+    st.floor += [0, .07, .1, .15][S.me.diff] || .07; // 시간이 갈수록 최소 강함이 계속 올라가요 (가만히 있는 방어는 결국 뚫려요)
+    if (w.leaks > 0) st.press = Math.max(st.floor, st.press * (1 - .06 * Math.min(w.leaks, 4)));
+    else if (p.length >= 3) st.press *= Math.pow(avg < .3 ? 1.25 : avg < .5 ? 1.14 : avg < .7 ? 1.06 : 1, { 1: .9, 2: 1.15, 3: 1.45 }[S.me.diff] || 1);
+    st.press = Math.min(20, Math.max(st.floor, st.press)); st.wk = { prog: [], leaks: 0 };
     if (st.press > old * 1.1) S.toast(`적이 너무 쉽게 쓸려서 다음 물결이 강해져요! (×${st.press.toFixed(1)})`, 'bad');
   }
   function startWave() {
@@ -1549,6 +1639,8 @@ function create(S) {
     for (let i = 0; i < n; i++) q.push(pick(sd.types.slice(0, Math.min(sd.types.length, 1 + st.wave))));
     st.spawnQ = q; st.spawnT = 0; st.waveT = 0; st.bossWave = st.wave === sd.waves;
     S.toast(st.bossWave ? `마지막 물결! 보스가 온다 (${st.wave}/${sd.waves})` : `${st.wave}번째 물결! (${st.wave}/${sd.waves})`, st.bossWave ? 'bad' : '');
+    const nw = [...new Set(q)].filter(k => HINT[k] && !st.seenE.has(k)); nw.forEach(k => st.seenE.add(k)); if (nw.length) setTimeout(() => nw.forEach((k, i) => setTimeout(() => S.toast(HINT[k], 'chain'), i * 1600)), 600);
+    st.waveTypes = [...new Set(q)];
   }
   function chainPow() { return 1 + Math.min(.4, S.chain * .025); }
   function hit(e, dmg, el, src = {}) {
@@ -1557,6 +1649,8 @@ function create(S) {
     let arm = Math.max(0, (e.d.armor || 0) - e.poi * 1.5);
     if (el === 'arcane') arm = 0; else if (el !== 'phys') arm *= .5;
     if (el === 'fire' && e.d.fireImm) dmg *= .3;
+    if (e.d.res && e.d.res[el] != null) { dmg *= e.d.res[el]; if (st.txt.length < 20 && Math.random() < .15) txt(e.x, e.y - 22, '저항!', '#8d99ae'); }
+    if (e.sh > 0) { if (el === 'phys' || el === 'fire') { const a = Math.min(e.sh, dmg); e.sh -= a; dmg -= a; if (e.sh <= 0) { txt(e.x, e.y - 26, '방패 깨짐!', '#3a86ff'); burst(e.x, e.y, '#90e0ef', 10); } if (dmg <= 0) return; } else dmg *= .2; }
     dmg = Math.max(1, dmg * chainPow() - arm);
     e.hp -= dmg; if (src.crit) txt(e.x, e.y - 24, '치명타!', '#d00000');
     if (e.hp <= 0) kill(e);
@@ -1581,7 +1675,7 @@ function create(S) {
   function stat(t, k) {
     const b = TW[t.type][k]; if (b == null) return b; const u = t.up || {}, s = t.star || 0, q = lvSum(t), lq = q / 5;
     switch (k) {
-      case 'dmg': return b * (1 + .35 * (u.dmg || 0)) * (1 + 1.2 * s);
+      case 'dmg': return b * (1 + .35 * (u.dmg || 0)) * (1 + 1.2 * s) * (TW[t.type].combo ? .7 : 1);
       case 'rate': return b / (1 + .18 * (u.spd || 0)) * (1 - .1 * s);
       case 'rng': return b * (1 + .12 * (u.rng || 0)) * (1 + .12 * s) * T;
       case 'chain': return b + Math.floor(lq) + s * 2; case 'n': return b + s + Math.floor((u.dmg || 0) / 3);
@@ -1753,8 +1847,8 @@ function create(S) {
     const out = [];
     for (const o of st.towers) {
       if (o === t || Math.abs(o.gx - t.gx) + Math.abs(o.gy - t.gy) !== 1) continue;
-      if (o.type === t.type && (t.star || 0) < 3 && (o.star || 0) < 3 && TW[t.type].k !== 'mine' && !TW[t.type].coop) out.push({ o, res: t.type, star: Math.min(3, Math.max(t.star || 0, o.star || 0) + 1), fee: 30 * (Math.max(t.star || 0, o.star || 0) + 1) });
-      else { const r = recipeOf(t.type, o.type); if (r) out.push({ o, res: r, star: 0, fee: 60 }); }
+      if (o.type === t.type && (t.star || 0) < 3 && (o.star || 0) < 3 && TW[t.type].k !== 'mine' && !TW[t.type].coop) out.push({ o, res: t.type, star: Math.min(3, Math.max(t.star || 0, o.star || 0) + 1), fee: 60 * (Math.max(t.star || 0, o.star || 0) + 1) + st.stage * 10 });
+      else { const r = recipeOf(t.type, o.type); if (r) out.push({ o, res: r, star: 0, fee: 80 + st.stage * 20, lock: lvSum(t) < 1 || lvSum(o) < 1 ? '두 탑 모두 한 번씩 강화(Lv2)해야 해요' : '' }); }
     }
     return out;
   }
@@ -1779,6 +1873,9 @@ function create(S) {
       g.fillStyle = '#1c1c28'; g.beginPath(); g.ellipse(x + ex, yy + r * .28, r * .38, r * .16, 0, 0, Math.PI); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x - r * .3 + i * r * .2 + ex, yy + r * .28); g.lineTo(x - r * .22 + i * r * .2 + ex, yy + r * .4); g.lineTo(x - r * .14 + i * r * .2 + ex, yy + r * .28); g.fill(); }
       g.fillStyle = '#ffd23f'; const cy = yy - r - 2; g.beginPath(); g.moveTo(x - 22, cy + 4); g.lineTo(x - 22, cy - 16); g.lineTo(x - 10, cy - 4); g.lineTo(x, cy - 22); g.lineTo(x + 10, cy - 4); g.lineTo(x + 22, cy - 16); g.lineTo(x + 22, cy + 4); g.fill();
     } else { g.fillStyle = '#1c1c28'; g.beginPath(); g.arc(x - r * .3 + ex, yy - 2, r * .12 + 1, 0, 7); g.arc(x + r * .3 + ex, yy - 2, r * .12 + 1, 0, 7); g.fill(); }
+    if (e.sh > 0) { g.strokeStyle = 'rgba(58,134,255,.85)'; g.lineWidth = 3; g.fillStyle = 'rgba(144,224,239,.25)'; g.beginPath(); g.arc(x, yy, r + 6, 0, 7); g.fill(); g.stroke(); }
+    if (e.type === 'bunny') { g.fillStyle = e.d.col; g.beginPath(); g.ellipse(x - 5, yy - r - 6, 3, 8, -.2, 0, 7); g.ellipse(x + 5, yy - r - 6, 3, 8, .2, 0, 7); g.fill(); }
+    if (e.type === 'crystal') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, yy - r - 8); g.lineTo(x + 5, yy - r); g.lineTo(x - 5, yy - r); g.fill(); }
     if (e.slowT > 0 && !e.d.slowImm) { g.fillStyle = 'rgba(144,224,239,.45)'; g.beginPath(); g.arc(x, yy, r + 3, 0, 7); g.fill(); }
     if (e.poi) { g.fillStyle = '#80b918'; g.fillRect(x + r, yy - r, 4 + e.poi, 4); }
     if (e.burnT > 0 && !e.d.fireImm) { g.fillStyle = '#f3722c'; g.beginPath(); g.arc(x + Math.sin(st.t * 20) * 4, yy - r - 2, 3, 0, 7); g.fill(); }
@@ -1797,6 +1894,7 @@ function create(S) {
     g.fillStyle = '#fff'; rr(g, cx - 24, cy - 26, 48, 44, 6); g.fill(); g.fillStyle = '#ff5d5d'; g.beginPath(); g.moveTo(cx - 28, cy - 24); g.lineTo(cx, cy - 46); g.lineTo(cx + 28, cy - 24); g.fill(); g.fillStyle = '#6c584c'; rr(g, cx - 8, cy - 2, 16, 20, 8); g.fill();
     g.fillStyle = '#1c1c28'; g.font = 'bold 15px Jua'; g.textAlign = 'center'; g.fillText(`♥ ${st.lives}`, cx, cy + 38);
     if (st.showAll) for (const t of st.towers) if (TW[t.type].rng) { g.strokeStyle = hexA(TW[t.type].col, .8); g.lineWidth = 2; g.setLineDash([6, 6]); g.beginPath(); g.arc(t.x, t.y, stat(t, 'rng'), 0, 7); g.stroke(); g.setLineDash([]); }
+    if (st.moving) { const m = st.moving; g.strokeStyle = `rgba(58,134,255,${.6 + .3 * Math.sin(st.t * 8)})`; g.lineWidth = 5; g.beginPath(); g.arc(m.x, m.y - 6, 30, 0, 7); g.stroke(); g.fillStyle = 'rgba(28,28,40,.75)'; rr(g, 300, 470, 360, 40, 20); g.fill(); g.fillStyle = '#fff'; g.font = '18px Jua'; g.textAlign = 'center'; g.fillText('옮길 빈칸을 눌러요', 480, 497); }
     // 합성 가능 표시
     const shown = new Set();
     for (const t of st.towers) for (const m of mergeTargets(t)) { const k = [t, m.o].map(z => z.gx + ',' + z.gy).sort().join('|'); if (shown.has(k)) continue; shown.add(k); const mx = (t.x + m.o.x) / 2, my = (t.y + m.o.y) / 2 - 6; const p = 1 + .15 * Math.sin(st.t * 5); g.fillStyle = m.star ? '#ff006e' : '#7b2cbf'; g.beginPath(); g.arc(mx, my, 11 * p, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = 'bold 16px Jua'; g.textAlign = 'center'; g.fillText('+', mx, my + 6); }
@@ -1855,6 +1953,7 @@ function create(S) {
     const gx = Math.floor(x / T), gy = Math.floor(y / T); if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return;
     if (st.tiles.has(gx + ',' + gy) || (st.end[0] === gx && st.end[1] === gy)) { closePanel(); return; }
     const tw = st.towers.find(t => t.gx === gx && t.gy === gy);
+    if (st.moving) { const m = st.moving; st.moving = null; if (!tw && st.towers.includes(m)) { m.gx = gx; m.gy = gy; m.x = gx * T + T / 2; m.y = gy * T + T / 2; burst(m.x, m.y, '#ffd23f', 12); BQ.SFX.play('pop'); st.sel = [gx, gy]; st.panel = { kind: 'tower', tw: m }; renderPanel(true); } else S.toast('옮기기를 취소했어요', 'dud'); return; }
     if (st.placing && !tw) { place(st.placing, gx, gy, 0); st.placing = null; S.banner('무지개 성탑!', '협동의 힘으로 세운 탑', '#ff006e'); return; }
     st.sel = [gx, gy]; st.sellArm = false;
     if (tw) { st.panel = { kind: 'tower', tw }; } else { st.panel = { kind: 'build', gx, gy }; if (!st.pick || !unlocked().includes(st.pick)) st.pick = null; }
@@ -1866,7 +1965,7 @@ function create(S) {
     const P = st.panel; if (!P) return; const side = st.sel && st.sel[0] >= 8 ? 'l' : 'r'; let h = '';
     if (P.kind === 'build') {
       const list = unlocked();
-      h += `<div class="tdh"><b>탑 세우기</b><small>보석 ${S.gems}개 · 탑을 고르면 사거리가 보여요</small></div><div class="tdl">${list.map(k => { const D = TW[k]; return `<button class="tdc${st.pick === k ? ' on' : ''}${S.gems < D.cost ? ' poor' : ''}" data-pick="${k}" style="--pc:${D.col}"><i></i><b>${D.nm}</b><small>${D.cost}</small></button>`; }).join('')}</div>`;
+      h += `<div class="tdh"><b>탑 세우기</b><small>보석 ${S.gems}개 · 탑을 고르면 사거리가 보여요</small></div>${(() => { const hs = (st.waveTypes || []).filter(k => HINT[k]).slice(0, 2); return hs.length ? `<p class="tdhint" style="color:#d00000">지금 적 · ${hs.map(k => HINT[k]).join(' / ')}</p>` : ''; })()}<div class="tdl">${list.map(k => { const D = TW[k]; return `<button class="tdc${st.pick === k ? ' on' : ''}${S.gems < D.cost ? ' poor' : ''}" data-pick="${k}" style="--pc:${D.col}"><i></i><b>${D.nm}</b><small>${D.cost}</small></button>`; }).join('')}</div>`;
       if (st.pick) { const D = TW[st.pick]; const ok = S.gems >= D.cost; h += `<div class="tdd"><b>${D.nm}</b><p>${D.d}</p><button class="tdgo" data-do="build" ${ok ? '' : 'disabled'}>${ok ? `여기에 짓기 · 보석 ${D.cost}` : `보석이 ${D.cost - S.gems}개 모자라요 · 문제를 풀어요!`}</button>${statTable({ type: st.pick, up: {}, star: 0 })}</div>`; }
       else h += `<p class="tdhint">위에서 탑을 하나 골라요. 확인을 눌러야 지어져요.</p>`;
     } else {
@@ -1875,8 +1974,9 @@ function create(S) {
       for (const tr of tracksOf(D)) { const lv = t.up[tr] || 0, c = upCost(t, tr), max = lv >= 5; h += `<button class="upb" data-up="${tr}" ${max || S.gems < c ? 'disabled' : ''}><b>${TRK[tr]} <em>${lv}/5</em></b><small>${max ? '최고!' : trackPreview(t, tr)}</small><span>${max ? '' : '보석 ' + c}</span></button>`; }
       h += `</div>`;
       const ms = mergeTargets(t);
-      if (ms.length) h += `<div class="mgs">${ms.map((m, i) => { const fee = st.freeMerge ? 0 : m.fee; return `<button class="mgb" data-merge="${i}" style="--pc:${TW[m.res].col}" ${S.gems < fee ? 'disabled' : ''}><b>${m.star ? '★ 진화' : '합성'} → ${TW[m.res].nm}${m.star ? ' ' + '★'.repeat(m.star) : ''}</b><small>옆 ${TW[m.o.type].nm}와 합치기 · 보석 ${fee}<br>${TW[m.res].d}</small></button>`; }).join('')}</div>`;
+      if (ms.length) h += `<div class="mgs">${ms.map((m, i) => { const fee = st.freeMerge ? 0 : m.fee; const why = m.lock || (S.gems < fee ? `보석 ${fee - S.gems}개 모자라요` : ''); return `<button class="mgb" data-merge="${i}" style="--pc:${TW[m.res].col}" ${why ? 'disabled' : ''}><b>${m.star ? '★ 진화' : '합성'} → ${TW[m.res].nm}${m.star ? ' ' + '★'.repeat(m.star) : ''}</b><small>옆 ${TW[m.o.type].nm}와 합치기 · 보석 ${fee}<br>${why ? '⚠ ' + why : TW[m.res].d}</small></button>`; }).join('')}</div>`;
       else h += `<p class="tdhint">같은 탑끼리, 또는 짝이 맞는 탑을 옆에 붙이면 합성할 수 있어요 (합성 도감 참고).</p>`;
+      h += `<button class="tdsell" data-do="move" style="color:#3a86ff">옮기기 · 보석 ${5 + st.stage * 2} (빈칸을 누르면 이사)</button>`;
       const sell = Math.round(t.spent * .5);
       h += `<button class="tdsell${st.sellArm ? ' arm' : ''}" data-do="sell">${st.sellArm ? `정말 팔까요? 한 번 더 누르면 보석 +${sell}` : `팔기 (보석 +${sell})`}</button>`;
     }
@@ -1888,19 +1988,29 @@ function create(S) {
       if (b.dataset.do === 'close') return closePanel();
       if (b.dataset.do === 'build' && st.pick) { const D = TW[st.pick]; if (S.spend(D.cost)) { place(st.pick, P.gx, P.gy, D.cost); const tw = st.towers[st.towers.length - 1]; st.sel = [P.gx, P.gy]; st.panel = { kind: 'tower', tw }; st.pick = null; renderPanel(); } return; }
       if (b.dataset.up) { const t = P.tw, tr = b.dataset.up, c = upCost(t, tr); if ((t.up[tr] || 0) < 5 && S.spend(c)) { t.up[tr] = (t.up[tr] || 0) + 1; t.spent += c; BQ.SFX.play('coin'); burst(t.x, t.y, '#ffd23f', 14); txt(t.x, t.y - 34, TRK[tr] + ' UP', '#ffd23f'); } return renderPanel(); }
-      if (b.dataset.merge != null) { const m = mergeTargets(P.tw)[+b.dataset.merge]; if (m) { doMerge(P.tw, m); st.sel = [P.tw.gx, P.tw.gy]; } return renderPanel(); }
+      if (b.dataset.merge != null) { const m = mergeTargets(P.tw)[+b.dataset.merge]; if (m && !m.lock) { doMerge(P.tw, m); st.sel = [P.tw.gx, P.tw.gy]; } return renderPanel(); }
+      if (b.dataset.do === 'move') { const c = 5 + st.stage * 2; if (S.spend(c)) { st.moving = P.tw; closePanel(); S.toast('옮길 빈칸을 눌러요', 'chain'); } else S.toast(`보석 ${c}개가 필요해요`, 'dud'); return; }
       if (b.dataset.do === 'sell') { if (!st.sellArm) { st.sellArm = true; return renderPanel(); } const t = P.tw; st.towers = st.towers.filter(x => x !== t); S.addGems(Math.round(t.spent * .5)); return closePanel(); }
     }, fresh);
   }
   function book() {
     const nm = k => TW[k].nm;
-    S.choose('합성 도감 · 두 탑을 옆에 붙이고 눌러요', [...RECIPE.map(([a, b, r]) => ({ label: `${st.found.has(r) ? '' : '? '}${nm(r)}`, sub: `${nm(a)} + ${nm(b)} · ${TW[r].d}`, color: TW[r].col, tag: st.found.has(r) ? '발견!' : '', onPick() { } })), { label: '같은 탑끼리', sub: '★ 별 진화 (최대 ★★★), 별마다 공격력 크게 상승', color: '#ff006e', onPick() { } }], { cls: 'grid' });
+    S.choose('합성 도감 · 두 탑 모두 Lv2 이상, 옆에 붙이고 보석을 내면 바로 합성 (탑은 옮길 수 있어요)', [...RECIPE.map(([a, b, r]) => ({ label: `${st.found.has(r) ? '' : '? '}${nm(r)}`, sub: `${nm(a)} + ${nm(b)} · ${TW[r].d}`, color: TW[r].col, tag: st.found.has(r) ? '발견!' : '', onPick() { } })), { label: '같은 탑끼리', sub: '★ 별 진화 (최대 ★★★), 별마다 공격력 크게 상승', color: '#ff006e', onPick() { } }], { cls: 'grid' });
+  }
+  function volley(n, ch) {
+    const list = [...st.en].filter(e => !e.dead).sort((a, b) => b.dist - a.dist).slice(0, n * 2); if (!list.length) return;
+    const dm = (25 + st.stage * 14) * (1 + Math.min(ch || 0, 20) * .05) * st.press * .6;
+    list.forEach((e, k) => { st.fx.push({ meteor: 1, x: e.x, y: e.y, t: .3 }); setTimeout(() => { if (!e.dead) { hit(e, e.d.boss ? dm * .5 : dm, 'arcane'); burst(e.x, e.y, '#3a86ff', 6); } }, 250 + k * 60); });
+    txt(480, 70, n > 2 ? `정답 화살비 ×${n}!` : '정답 화살비!', '#3a86ff');
   }
   const inst = {
     update, draw, pointer,
+    onPlayStart() { const n = st.qc || 0; st.qc = 0; if (n) { volley(n * 2, n * 2); S.banner(`정답 화살비 ×${n}!`, '골든 타임에 맞힌 만큼 쏟아져요', '#3a86ff'); } },
     actions() { return [{ id: 'call', label: st.phase === 'prep' ? '물결 부르기' : '물결 진행 중', sub: st.phase === 'prep' ? '앞당기면 보석 +8' : '', on: st.phase === 'prep' && st.clearT <= 0 }, { id: 'book', label: '합성 도감', sub: `${st.found.size}/${RECIPE.length}` }, { id: 'rng', label: st.showAll ? '사거리 숨기기' : '사거리 모두 보기', sub: '' }, { id: 'spd', label: st.speed > 1 ? '보통 속도' : '2배속', sub: '' }]; },
     act(id) { if (id === 'call' && st.phase === 'prep') { S.addGems(8); startWave(); } if (id === 'spd') st.speed = st.speed > 1 ? 1 : 2; if (id === 'book') { closePanel(); book(); } if (id === 'rng') st.showAll = !st.showAll; },
-    onCorrect() { let n = 0; for (const t of st.towers) { const inc = TW[t.type].income; if (inc) { const v = stat(t, 'income'); n += v; t.flash = .4; txt(t.x, t.y - 30, '+' + v, '#3a86ff'); } } if (n) S.addGems(n); },
+    onCorrect(info) {
+      if (S.phase === 'quiz') st.qc = (st.qc || 0) + 1; else volley(1 + Math.floor(Math.min(info.chain, 12) / 4), info.chain);
+      let n = 0; for (const t of st.towers) { const inc = TW[t.type].income; if (inc) { const v = stat(t, 'income'); n += v; t.flash = .4; txt(t.x, t.y - 30, '+' + v, '#3a86ff'); } } if (n) S.addGems(n); },
     penalty() { st.stun = 1.5; },
     assist() { const e = [...st.en].filter(x => !x.dead).sort((a, b) => b.dist - a.dist)[0]; if (!e) return; hit(e, 30 + st.stage * 18, 'zap'); st.fx.push({ bolts: [[e.x, e.y]], t: .3 }); txt(e.x, e.y - 30, '짝꿍 지원!', '#ff8fab'); },
     incoming(kind, d) { if (kind === 'send') { const types = STAGES[st.stage].types; const n = d.power >= 1 ? 6 : 3; for (let i = 0; i < n; i++) spawn(types[types.length - 1], { dist: -i * 30 }); if (st.phase === 'prep') { st.phase = 'wave'; st.spawnQ = []; st.waveT = 0; st.wave = Math.max(st.wave, 1); } } },
@@ -1920,7 +2030,7 @@ function create(S) {
     summary() { return { stage: st.stage + 1, hp: st.lives / 20 }; },
     danger() { return st.lives <= 6; },
   };
-  S.gems = 150 + (S.startStage - 1) * 110;
+  S.gems = ({ 1: 110, 2: 95, 3: 80 }[S.me.diff] || 110) + (S.startStage - 1) * 100;
   loadStage(S.startStage - 1);
   inst._st = st; inst._unl = unlocked; inst._stat = stat; inst._tracks = tracksOf; inst._upCost = upCost;
   return inst;
@@ -2022,14 +2132,14 @@ function create(S) {
   }
   function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function spawnZ(type, x, y, extra = {}) {
-    const d = ZB[type]; const hm = 1 + st.stage * .4 + st.t * .004;
+    const d = ZB[type]; const hm = (1 + st.stage * .4 + st.t * .004) * S.hardMul;
     if (x == null) { const a = Math.random() * 6.28, dist = R(560, 680); x = clamp(H.x + Math.cos(a) * dist, 20, WW - 20); y = clamp(H.y + Math.sin(a) * dist * .7, 20, WH - 20); }
     const z = { type, d, x, y, hp: d.hp * hm, max: d.hp * hm, frz: 0, hitT: {}, kb: [0, 0], wob: Math.random() * 6, spit: R(1, 3), gift: extra.gift };
     st.z.push(z); return z;
   }
   function spawnBoss() {
     const [nm, col, move] = BOSS[st.stage]; const hp = 900 + st.stage * 650;
-    const a = Math.random() * 6.28; st.boss = { boss: 1, nm, col, move, x: clamp(H.x + Math.cos(a) * 520, 50, WW - 50), y: clamp(H.y + Math.sin(a) * 380, 50, WH - 50), hp: hp * (S.isRaid() ? 1.6 : 1), max: hp * (S.isRaid() ? 1.6 : 1), r: 62, sp: 40, d: { r: 62, dmg: 22, sc: 500 }, frz: 0, hitT: {}, kb: [0, 0], skill: 4, wob: 0 };
+    const a = Math.random() * 6.28; st.boss = { boss: 1, nm, col, move, x: clamp(H.x + Math.cos(a) * 520, 50, WW - 50), y: clamp(H.y + Math.sin(a) * 380, 50, WH - 50), hp: hp * (S.isRaid() ? 1.6 : 1) * S.hardMul, max: hp * (S.isRaid() ? 1.6 : 1) * S.hardMul, r: 62, sp: 40, d: { r: 62, dmg: 22, sc: 500 }, frz: 0, hitT: {}, kb: [0, 0], skill: 4, wob: 0 };
     st.z.push(st.boss); S.banner(`보스 등장: ${nm}`, '보스를 쓰러뜨리면 다음 단계!', '#ff5d5d'); BQ.SFX.play('alarm');
   }
   function dmgZ(z, dmg, src) {
@@ -2294,22 +2404,35 @@ function create(S) {
   function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
   function fusable() { return FUS.filter(([a, b, r]) => lvl(a) >= 3 && lvl(b) >= 3 && !lvl(r)); }
   function fuse([a, b, r]) {
-    S.challenge(3, `${WP[r].nm} 합성`, () => {
+    const fee = 60 + st.stage * 15; if (!S.spend(fee)) { S.toast(`보석 ${fee}개가 필요해요`, 'dud'); return; }
+    {
       const L = Math.min(5, Math.max(1, Math.floor((lvl(a) + lvl(b)) / 3))); delete H.wpn[a]; delete H.wpn[b]; H.wpn[r] = L; if (!['drone', 'squad'].some(k => H.wpn[k])) H.drones = [];
       st.fusions++; S.fusions = (S.fusions || 0) + 1; S.legend(WP[r].nm); burst(H.x, H.y, WP[r].col, 50); st.shake = .4; BQ.SFX.play('chest');
       S.banner(`합성 성공! ${WP[r].nm}`, WP[r].d, '#ffd23f');
-    }, () => S.toast('합성 실패… 다시 도전할 수 있어요!', 'dud'));
+    }
   }
   const inst = {
     update, draw,
     pointer(type, x, y) { if (type === 'down') st.joy = { on: true, x0: x, y0: y, dx: 0, dy: 0 }; else if (type === 'move' && st.joy) { st.joy.dx = x - st.joy.x0; st.joy.dy = y - st.joy.y0; } else if (type === 'up' && st.joy) st.joy.on = false; },
-    actions() { const c = st.chestCost; const f = fusable(); const a = [{ id: 'chest', label: '보물상자 열기', sub: `보석 ${c}`, on: S.gems >= c && H.down <= 0, hot: S.gems >= c }]; if (f.length) a.push({ id: 'fuse', label: S.chal ? '합성 도전 중!' : '합성 도전!', sub: S.chal ? `${S.chal.got}/${S.chal.need} 정답` : '3문제 연속 정답이면 합성', on: !S.chal, hot: !S.chal }); a.push({ id: 'book', label: '무기 도감', sub: '' }); return a.concat([ { id: 'auto', label: st.auto ? '자동 이동 켜짐' : '자동 이동 꺼짐', sub: '' }]); },
+    actions() { const c = st.chestCost; const f = fusable(); const a = [{ id: 'chest', label: '보물상자 열기', sub: `보석 ${c}`, on: S.gems >= c && H.down <= 0, hot: S.gems >= c }]; if (f.length) { const fee = 60 + st.stage * 15; a.push({ id: 'fuse', label: '무기 합성!', sub: `보석 ${fee}`, on: S.gems >= fee, hot: S.gems >= fee }); } a.push({ id: 'book', label: '무기 도감', sub: '' }); return a.concat([ { id: 'auto', label: st.auto ? '자동 이동 켜짐' : '자동 이동 꺼짐', sub: '' }]); },
     act(id) {
       if (id === 'chest') openChest(); if (id === 'auto') st.auto = !st.auto;
-      if (id === 'fuse' && !S.chal) { const f = fusable(); if (f.length === 1) fuse(f[0]); else S.choose('어떤 무기를 합성할까?', f.map(x => ({ label: WP[x[2]].nm, sub: `${WP[x[0]].nm} + ${WP[x[1]].nm} · ${WP[x[2]].d}`, color: WP[x[2]].col, tag: '합성', onPick: () => fuse(x) })), { cls: 'chest' }); }
-      if (id === 'book') S.choose('무기 도감 · 합성은 두 무기 모두 Lv3 이상', [...FUS.map(([a, b, r]) => ({ label: (lvl(r) ? '' : '? ') + WP[r].nm, sub: `${WP[a].nm} Lv3 + ${WP[b].nm} Lv3 → 3문제 연속 정답! · ${WP[r].d}`, color: WP[r].col, tag: '합성' })), ...Object.entries(WP).filter(([k, w]) => w.op).map(([k, w]) => ({ label: w.nm, sub: '보물상자 전설 등급 · ' + w.d, color: w.col, tag: '전설' })), { label: WP.twin.nm, sub: '협동 우정 상점에서만 · ' + WP.twin.d, color: WP.twin.col, tag: '협동' }].map(x => ({ ...x, onPick() { } })), { cls: 'grid' });
+      if (id === 'fuse') { const f = fusable(); if (f.length === 1) fuse(f[0]); else S.choose('어떤 무기를 합성할까?', f.map(x => ({ label: WP[x[2]].nm, sub: `${WP[x[0]].nm} + ${WP[x[1]].nm} · ${WP[x[2]].d}`, color: WP[x[2]].col, tag: '합성', onPick: () => fuse(x) })), { cls: 'chest' }); }
+      if (id === 'book') S.choose('무기 도감 · 합성은 두 무기 모두 Lv3 이상', [...FUS.map(([a, b, r]) => ({ label: (lvl(r) ? '' : '? ') + WP[r].nm, sub: `${WP[a].nm} Lv3 + ${WP[b].nm} Lv3 + 보석 → ${WP[r].d}`, color: WP[r].col, tag: '합성' })), ...Object.entries(WP).filter(([k, w]) => w.op).map(([k, w]) => ({ label: w.nm, sub: '보물상자 전설 등급 · ' + w.d, color: w.col, tag: '전설' })), { label: WP.twin.nm, sub: '협동 우정 상점에서만 · ' + WP.twin.d, color: WP.twin.col, tag: '협동' }].map(x => ({ ...x, onPick() { } })), { cls: 'grid' });
     },
-    onCorrect(info) { if (H.down > 0) return; const r = 140 + Math.min(info.chain, 20) * 8, dm = 15 + Math.min(info.chain, 20) * 4; for (const z of st.z) if (!z.dead && Math.hypot(z.x - H.x, z.y - H.y) < r) { dmgZ(z, dm); push(z, H, 25); } st.fx.push({ ring: 1, x: H.x, y: H.y - 8, r, t: .35, col: 'rgba(58,134,255,.35)' }); txt(H.x, H.y - 56, '정답 파동!', '#3a86ff'); },
+    onCorrect(info) {
+      if (S.phase === 'quiz') { st.qc = (st.qc || 0) + 1; st.qch = Math.max(st.qch || 0, info.chain); return; }
+      if (H.down > 0) return; const r = 150 + Math.min(info.chain, 20) * 8, dm = (18 + Math.min(info.chain, 20) * 4) * (1 + st.stage * .2);
+      for (const z of st.z) if (!z.dead && Math.hypot(z.x - H.x, z.y - H.y) < r) { dmgZ(z, z.boss ? dm * .4 : dm); push(z, H, 25); }
+      st.fx.push({ ring: 1, x: H.x, y: H.y - 8, r, t: .35, col: 'rgba(58,134,255,.38)' }); txt(H.x, H.y - 60, '정답 파동!', '#3a86ff');
+    },
+    onPlayStart() {
+      const n = st.qc || 0; st.qc = 0; if (!n || H.down > 0) return; const ch = Math.min(st.qch || 0, 20); st.qch = 0;
+      const r = 200 + n * 25 + ch * 6, dm = (18 + ch * 4) * n * (1 + st.stage * .25);
+      for (const z of st.z) if (!z.dead && Math.hypot(z.x - H.x, z.y - H.y) < r) { dmgZ(z, z.boss ? dm * .35 : dm); push(z, H, 40); }
+      st.fx.push({ ring: 1, x: H.x, y: H.y - 8, r, t: .6, col: 'rgba(58,134,255,.4)' }); st.shake = .5; BQ.SFX.play('boom');
+      S.banner(`정답 폭탄 ×${n}!`, '문제 시간에 맞힌 만큼 터져요', '#3a86ff');
+    },
     coopItems() { return [
       { label: '쌍둥이 별', sub: '협동 전용 무기 (슬롯 차지 안 함)', cost: 4, onPick() { H.wpn.twin = Math.min(5, (H.wpn.twin || 0) + 1); S.banner('쌍둥이 별!', '우정의 별이 함께 싸워요', '#ff006e'); } },
       { label: '우정 황금 상자', sub: '전설급 보상 3개 한꺼번에', cost: 3, onPick() { openChest(true, true); } },
@@ -2469,8 +2592,32 @@ function create(S) {
   function recalc(h) { const m = (1 + .35 * (h.star - 1)) * (1 + .12 * (h.lvl - 1)); const old = h.max; h.max = Math.round(h.D.hp * m * (st.relics.belt ? 1.3 : 1) * (st.relics.bond ? 1.4 : 1)); h.atk = h.D.atk * m * (st.relics.bond ? 1.4 : 1); if (!old) h.hp = h.max; else h.hp = Math.min(h.max, h.hp + (h.max - old)); }
   function addLog(s) { st.log.push({ s, t: 6 }); if (st.log.length > 3) st.log.shift(); }
   function genFloor(n) {
-    const types = []; for (let i = 0; i < 5; i++) { const r = Math.random(); types.push(r < .5 ? 'battle' : r < .63 ? 'chest' : r < .75 ? 'trap' : r < .85 ? 'fountain' : r < .92 ? 'shrine' : 'mimic'); }
-    types[0] = 'battle'; types.push('boss'); return types;
+    const qe = ['sphinx', 'lock', 'spring', 'merchant', 'fork', 'bridge'], other = ['chest', 'trap', 'fountain', 'shrine', 'mimic', 'battle'];
+    const a = shuffle(qe.slice());
+    return ['battle', a[0], 'battle', pick(other), a[1], 'battle', 'weak', 'boss'];
+  }
+  /* 문제 이벤트: 맞히면 이득, 틀리면 손해 */
+  function qev(o) {
+    st.phase = 'qevent';
+    S.eventQuiz({ ...o, onDone: ok => { if (st.phase !== 'qevent') return; st.phase = 'event'; st.eventT = 1.4; addLog((ok ? '[정답] ' : '[오답] ') + (ok ? o.good : o.bad)); (ok ? o.ok : o.no)(); } });
+  }
+  function hurtAll(f) { aliveP().forEach(h => { h.hp = Math.max(1, h.hp - h.max * f); h.flash = .2; }); }
+  function quizRoom(type) {
+    const fl = st.floor; st.evIcon = { sphinx: 'shrine', lock: 'chest', spring: 'fountain', merchant: 'chest', fork: 'stairs', bridge: 'stairs', weak: 'shrine' }[type];
+    switch (type) {
+      case 'sphinx': return qev({ title: '스핑크스의 수수께끼', story: '"내 문제를 맞히면 보물을, 틀리면 저주를 주겠다!"', good: '유물 하나 획득', bad: '저주! 모두 체력 -25%', ok: () => randomRelic(), no: () => hurtAll(.25) });
+      case 'lock': { const g = 40 + fl * 12; return qev({ title: '숫자 자물쇠 보물상자', story: '커다란 상자에 숫자 자물쇠가 걸려 있다. 정답이 비밀번호!', good: `보석 +${g}`, bad: '상자가 미믹이었다! 전투 시작', ok: () => { S.addGems(g); BQ.SFX.play('coin'); }, no: () => { st.eventT = 0; spawnFoes(false, 0, true); } }); }
+      case 'spring': return qev({ title: '마법의 샘', story: '반짝이는 샘물에 글자가 떠오른다. 맞히면 샘이 축복을 준다!', good: '모든 영웅 레벨 +1', bad: '배탈! 모두 체력 -20%', ok: () => { st.party.forEach(h => { if (!h.temp) { h.lvl++; recalc(h); } }); }, no: () => hurtAll(.2) });
+      case 'merchant': return qev({ title: '고블린 상인의 흥정', story: '"내 문제를 맞히면 깎아 주지! 못 맞히면 바가지야, 킥킥."', good: '공짜 물약 + 보석 30', bad: '바가지! 보석 -20', ok: () => { S.addGems(30); st.party.forEach(h => { h.dead = false; h.hp = Math.min(h.max, Math.max(h.hp, 0) + h.max * .5); }); }, no: () => S.addGems(-20) });
+      case 'bridge': return qev({ title: '흔들다리', story: '낡은 다리가 삐걱거린다. 정신을 집중해서 건너자!', good: '무사히 건너서 이번 층 공격력 +20%', bad: '가장 약한 영웅이 떨어져 기절', ok: () => { st.floorAtk += .2; }, no: () => { const w = aliveP().sort((a, b) => a.hp - b.hp)[0]; if (w) { w.hp = 0; w.dead = true; } } });
+      case 'fork':
+        st.phase = 'qevent';
+        return S.choose('갈림길! 어느 문으로 갈까?', [
+          { label: '반짝이는 문', sub: '문제를 맞히면 지름길과 보석, 틀리면 몬스터 소굴', color: '#ffd23f', tag: '도전', onPick: () => qev({ title: '반짝이는 문', story: '문에 문제가 새겨져 있다.', good: '지름길! 방 하나를 건너뛰고 보석 +25', bad: '몬스터 소굴! 강한 적과 전투', ok: () => { S.addGems(25); if (st.rooms[st.room] !== 'weak' && st.rooms[st.room] !== 'boss') st.room++; }, no: () => { st.eventT = 0; spawnFoes(false, 2); } }) },
+          { label: '어두운 문', sub: '평범한 몬스터와 전투', color: '#5c677d', onPick: () => { spawnFoes(false); } },
+        ], { cancel: false, auto: 12000, cls: 'chest' });
+      case 'weak': return qev({ title: '보스 방 앞의 비문', story: `"${FLOORS[fl].boss[1]}의 약점이 여기 적혀 있다…" 글자를 읽어 내자!`, good: '약점 발견! 보스가 체력 75%로 시작', bad: '보스가 눈치채고 분노한 채로 등장', ok: () => { st.bossMod = 'weak'; }, no: () => { st.bossMod = 'angry'; } });
+    }
   }
   function startFloor(n) {
     st.feather = false; st.charge = 0; st.intro = 0;
@@ -2481,7 +2628,7 @@ function create(S) {
   }
   function spawnFoes(boss, extra = 0, mimic = false) {
     const F = FLOORS[st.floor]; const hm = 1 + .18 * st.floor, am = 1 + .12 * st.floor; st.foes = [];
-    if (boss) { const [sp, nm, col] = F.boss; const b = foe(sp, nm, col, (70 + 50 * st.floor) * 5 * (S.isRaid() ? 1.6 : 1), (8 + 2.3 * st.floor) * 1.5, true); b.boss = true; b.giant = GIANT[st.floor]; b.spd = 1.5; b.acts = 0; st.foes.push(b); st.intro = 2.6; st.shake = .8; st.charge = 0; addLog(`${nm}: ${BOSS_LINE[st.floor]}`); if (st.floor >= 4) { const m = pick(F.m); st.foes.unshift(foe(m[0], m[1], m[2], m[3] * hm, m[4] * am)); } }
+    if (boss) { const [sp, nm, col] = F.boss; const b = foe(sp, nm, col, (70 + 50 * st.floor) * 5 * (S.isRaid() ? 1.6 : 1), (8 + 2.3 * st.floor) * 1.5, true); b.boss = true; b.giant = GIANT[st.floor]; b.spd = 1.5; b.acts = 0; if (st.bossMod === 'weak') { b.hp *= .75; addLog('약점을 찔렀다! 보스 체력 75%'); } if (st.bossMod === 'angry') { b.enraged = 1; b.spd *= .7; } st.bossMod = null; st.foes.push(b); st.intro = 2.6; st.shake = .8; st.charge = 0; addLog(`${nm}: ${BOSS_LINE[st.floor]}`); if (st.floor >= 4) { const m = pick(F.m); st.foes.unshift(foe(m[0], m[1], m[2], m[3] * hm, m[4] * am)); } }
     else if (st.goblinNext || (!mimic && Math.random() < .07)) { st.goblinNext = false; const gb = foe('goblin', '보물 고블린', '#ffd23f', 130 * hm, 3 * am, false, { A: '#7f5539', K: '#1c1c28' }); gb.goblin = 1; gb.escape = 14; st.foes.push(gb); addLog('보물 고블린이다! 14초 안에 잡으면 유물!'); S.toast('보물 고블린 등장! 빨리 잡아요', 'up'); }
     else if (mimic) st.foes.push(foe('mimic', '미믹 상자', '#7f5539', 80 * hm * 1.5, 12 * am, false, { G: '#ffd23f' }));
     else { const n = clamp(1 + Math.floor(Math.random() * 2) + Math.floor(st.floor / 3), 1, 4); for (let i = 0; i < n; i++) { const m = pick(F.m); st.foes.push(foe(m[0], m[1], m[2], m[3] * hm, m[4] * am)); } }
@@ -2489,7 +2636,7 @@ function create(S) {
     st.foes = st.foes.slice(0, 5); st.foes.forEach((f, i) => f.slot = i);
     st.phase = 'battle';
   }
-  function foe(sp, nm, col, hp, atk, big, extraPal) { const pal = Object.assign({ O: col, L: 'rgba(255,255,255,.45)', K: '#1c1c28', M: '#9d0208', W: col, A: '#7f5539', R: '#d00000', G: '#ffd23f' }, extraPal || {}); if (sp === 'skel' || sp === 'mummy') { pal.W = col; pal.L = '#adb5bd'; } return { nm, hp, max: hp, atk, spd: R(10, 14) / 10, at: Math.random() * .5, spr: PX.make(MON[sp], pal, `m-${sp}-${col}`), big, lunge: 0, flash: 0, frz: 0 }; }
+  function foe(sp, nm, col, hp, atk, big, extraPal) { hp *= S.hardMul; atk *= Math.sqrt(S.hardMul); const pal = Object.assign({ O: col, L: 'rgba(255,255,255,.45)', K: '#1c1c28', M: '#9d0208', W: col, A: '#7f5539', R: '#d00000', G: '#ffd23f' }, extraPal || {}); if (sp === 'skel' || sp === 'mummy') { pal.W = col; pal.L = '#adb5bd'; } return { nm, hp, max: hp, atk, spd: R(10, 14) / 10, at: Math.random() * .5, spr: PX.make(MON[sp], pal, `m-${sp}-${col}`), big, lunge: 0, flash: 0, frz: 0 }; }
   function heroPow(h) { return Math.round(h.max * .5 + h.atk * 12 / h.D.spd * (h.k === 'twins' || h.k === 'ninjacat' ? 1.6 : 1)); }
   function partyPow() { return st.party.filter(h => !h.temp).reduce((a, h) => a + heroPow(h), 0); }
   function recalcAll() { st.party.forEach(recalc); }
@@ -2552,6 +2699,7 @@ function create(S) {
     if (st.room >= st.rooms.length) { st.rooms.push('boss'); }
     const type = st.rooms[st.room]; st.room++;
     if (st.extraFoes && type !== 'boss') { addLog('어라? 택배 상자에서 몬스터가 튀어나왔다!'); spawnFoes(false, st.extraFoes); st.extraFoes = 0; return; }
+    if (['sphinx', 'lock', 'spring', 'merchant', 'fork', 'bridge', 'weak'].includes(type)) return quizRoom(type);
     switch (type) {
       case 'battle': spawnFoes(false); addLog(pick(['몬스터 무리가 나타났다!', '어둠 속에서 눈이 반짝였다.', '"여기는 우리 구역이다!"'])); break;
       case 'boss': spawnFoes(true, st.extraFoes); st.extraFoes = 0; BQ.SFX.play('alarm'); BQ.SFX.play('boom'); break;
@@ -2619,7 +2767,7 @@ function create(S) {
     for (let i = 0; i < 4; i++) { const tx = ((i * 90 - st.scroll * 1) % 360 + 360) % 360 - 20; g.fillStyle = '#6c584c'; g.fillRect(tx, 54, 3, 10); g.fillStyle = Math.floor(st.t * 8 + i) % 2 ? '#ffd23f' : '#ff9f1c'; g.fillRect(tx - 1, 49, 5, 6); g.fillStyle = 'rgba(255,210,63,.1)'; g.beginPath(); g.arc(tx + 1, 52, 9, 0, 7); g.fill(); }
     g.fillStyle = F.fl; g.fillRect(0, 120, 320, 60); g.fillStyle = 'rgba(0,0,0,.15)'; for (let x = -16; x < 336; x += 16) g.fillRect(x - off, 120, 1, 60); g.fillRect(0, 120, 320, 2);
     // 진행 바
-    st.rooms.forEach((r, i) => { const x = 100 + i * 20; g.fillStyle = i < st.room ? '#ffd23f' : 'rgba(255,255,255,.3)'; g.fillRect(x, 8, r === 'boss' ? 10 : 7, r === 'boss' ? 10 : 7); });
+    st.rooms.forEach((r, i) => { const x = 100 + i * 20, q = ['sphinx', 'lock', 'spring', 'merchant', 'fork', 'bridge', 'weak'].includes(r); g.fillStyle = i < st.room ? '#ffd23f' : q ? '#ff8fab' : r === 'boss' ? '#ff5d5d' : 'rgba(255,255,255,.3)'; g.fillRect(x, 8, r === 'boss' ? 10 : 7, r === 'boss' ? 10 : 7); if (q && i >= st.room) { g.fillStyle = '#1c1c28'; g.fillRect(x + 3, 10, 1, 1); g.fillRect(x + 3, 12, 1, 1); } });
     // 영웅
     const walk = st.phase === 'walk';
     st.party.forEach((h, i) => {
@@ -2704,6 +2852,12 @@ function create(S) {
   const inst = {
     update, draw,
     pointer() { },
+    onCorrect(info) {
+      if (S.phase === 'quiz') { st.qc = (st.qc || 0) + 1; return; }
+      const hs = aliveP(); if (st.phase === 'battle' && hs.length && aliveF().length) { const h = pick(hs); h.cnt = (h.cnt || 0) + 2; heroAct(h); num(h.x + 8, h.y - 16, '정답 일격!', '#3a86ff'); }
+      hs.forEach(h => h.hp = Math.min(h.max, h.hp + h.max * .03));
+    },
+    onPlayStart() { const n = st.qc || 0; st.qc = 0; if (!n) return; st.songT = Math.max(st.songT, 6 + n * 2); aliveP().forEach(h => h.hp = Math.min(h.max, h.hp + h.max * .05 * n)); S.banner(`정답 함성 ×${n}!`, '파티가 힘을 얻었다 (공격력 상승 + 회복)', '#3a86ff'); addLog(`러시에서 맞힌 ${n}문제만큼 파티가 힘을 얻었다!`); },
     actions() { return [{ id: 'sum', label: '영웅 소환', sub: `보석 ${st.cost}`, on: S.gems >= st.cost, hot: S.gems >= st.cost }, { id: 'shop', label: '상점', sub: '유물·훈련·고블린', hot: S.gems >= st.relicCost }, { id: 'party', label: '파티', sub: `전투력 ${partyPow()}` }, { id: 'spd', label: st.speed > 1 ? '보통 속도' : '2배속', sub: '' }]; },
     act(id) { if (id === 'sum') summon(); if (id === 'spd') st.speed = st.speed > 1 ? 1 : 2; if (id === 'shop') shop(); if (id === 'party') partyView(); },
     assist() { if (st.relics.bond) st.party.forEach(h => { if (!h.dead) h.hp = Math.min(h.max, h.hp + h.max * .08); }); const gb = st.foes.find(f => f.giant && f.hp > 0); const tg = gb || aliveF()[0]; if (tg && st.phase === 'battle') { dmgFoe(tg, Math.max(15, tg.max * (gb ? .015 : .1)), null); num(tg.x + 8, tg.y - 10, '짝꿍 지원!', '#ff8fab'); } },
@@ -2749,11 +2903,11 @@ const $ = id => document.getElementById(id);
 const MODES = ['td', 'zs', 'rl'];
 const MDESC = {
   td: '탑 13종을 세우고, 옆에 붙인 두 탑을 합성하면 불사조탑·레일건 같은 합성탑 12종이 나와요. 탑마다 공격력·공격 속도·사거리를 따로 강화해요. 단계가 바뀌면 탑은 그대로 새 지도로 이사해요.',
-  zs: '모험가가 자동으로 움직이며 좀비와 싸워요. 문제를 맞힐 때마다 정답 파동이 터지고, 보석으로 연 보물상자에서 무기 18종 중 하나를 골라요. 두 무기가 Lv3이 되면 3문제 연속 정답으로 합성 무기 8종을 만들어요.',
+  zs: '모험가가 자동으로 움직이며 좀비와 싸워요. 문제를 맞힐 때마다 정답 파동이 터지고, 보석으로 연 보물상자에서 무기 18종 중 하나를 골라요. 두 무기가 Lv3이 되면 보석을 내고 합성 무기 8종을 만들어요.',
   rl: '영웅 15종을 소환하면 알아서 던전을 탐험해요. 보석으로 유물 16종을 뽑고, 영웅을 훈련하고, 보물 고블린에게 도전해요. 층마다 화면을 가득 채우는 거대 보스가 기다려요.',
 };
 let me = Object.assign({ name: '', grade: 1, diff: 1, subs: ['math', 'sci', 'eng'], av: 0 }, store.get('bq.me', {}));
-let setup = Object.assign({ mode: 'td', bot: 2, mins: 5, match: 'vs', start: 1 }, store.get('bq.setup', {}));
+let setup = Object.assign({ mode: 'td', bot: 2, mins: 10, match: 'vs', start: 1 }, store.get('bq.setup', {})); if (![7, 10, 15, 20].includes(setup.mins)) setup.mins = 10;
 let S = null, profile = null, lastEnd = null, room = { host: false, seq: 0, lastSeq: 0 }, epic = null, tts = null, dl = null;
 
 /* ───── 화면 전환 ───── */
@@ -2900,7 +3054,7 @@ NET.onEvt = (ev, from) => {
 function joinStart(c) {
   if (!MODES.includes(c.mode)) return; room.lastSeq = c.seq;
   NET.pres({ ph: 'play', seq: c.seq, fin: null });
-  startGame({ mode: c.mode, match: c.match === 'coop' ? 'coop' : 'vs', mins: clampN(c.mins, 1, 15), net: true, seq: c.seq, start: clampN(c.start || 1, 1, 10) });
+  startGame({ mode: c.mode, match: c.match === 'coop' ? 'coop' : 'vs', mins: clampN(c.mins, 1, 25), net: true, seq: c.seq, start: clampN(c.start || 1, 1, 10) });
 }
 const clampN = (v, a, b) => Math.max(a, Math.min(b, +v || 5));
 

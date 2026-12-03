@@ -1499,7 +1499,7 @@ const UNLOCK = [['arrow', 'cannon', 'frost', 'mine'], ['flame'], ['tesla'], ['po
 const RAINBOW = ['#ff595e', '#ff924c', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
 
 function create(S) {
-  const st = { stage: 0, lives: 20, towers: [], en: [], pr: [], fx: [], txt: [], wave: 0, spawnQ: [], spawnT: 0, waveT: 0, prep: 0, tiles: null, path: [], len: 0, speed: 1, stun: 0, sel: null, clearT: 0, kills: 0, t: 0, phase: 'prep', shake: 0, boss: null, placing: null, freeMerge: 0, found: new Set() };
+  const st = { press: 1, wk: { prog: [], leaks: 0 }, stage: 0, lives: 20, towers: [], en: [], pr: [], fx: [], txt: [], wave: 0, spawnQ: [], spawnT: 0, waveT: 0, prep: 0, tiles: null, path: [], len: 0, speed: 1, stun: 0, sel: null, clearT: 0, kills: 0, t: 0, phase: 'prep', shake: 0, boss: null, placing: null, freeMerge: 0, found: new Set() };
   const unlocked = () => UNLOCK.slice(0, st.stage + 1).flat();
   const key = () => 'td-' + st.stage;
   function loadStage(n) {
@@ -1524,9 +1524,9 @@ function create(S) {
   }
   function posAt(d) { let i = 0; while (i < st.seg.length && d > st.seg[i]) { d -= st.seg[i]; i++; } if (i >= st.seg.length) { const p = st.path[st.path.length - 1]; return [p[0], p[1], 0]; } const a = st.path[i], b = st.path[i + 1]; const f = d / st.seg[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
   function spawn(type, extra = {}) {
-    const d = extra.d || EN[type]; const hm = 1 + st.stage * .55 + st.wave * .1 + (extra.hm || 0);
+    const d = extra.d || EN[type]; const hm = (1 + st.stage * .55 + st.wave * .1 + (extra.hm || 0)) * st.press;
     const e = { type, d, hp: d.hp * hm, max: d.hp * hm, dist: extra.dist || 0, slow: 0, slowT: 0, burn: 0, burnT: 0, poi: 0, poiT: 0, hold: 0, x: 0, y: 0, ang: 0, wob: Math.random() * 6 };
-    if (d.boss) { e.hp = e.max = d.hp * (S.isRaid() ? 1.6 : 1); }
+    if (d.boss) { e.hp = e.max = d.hp * (S.isRaid() ? 1.6 : 1) * (.3 + .7 * st.press); }
     st.en.push(e); return e;
   }
   function spawnBoss() {
@@ -1534,6 +1534,14 @@ function create(S) {
     const d = { ...b, nm, hp, boss: 1, r: 46 + st.stage * 1.6, sp: b.sp * .42, sc: 300 + st.stage * 120, evade: b.evade ? .25 : 0, split: st.stage === 4 ? 'jelly' : null, splitN: 4, heal: b.heal ? 20 : 0, fly: 0 };
     const e = spawn(base, { d }); st.boss = e; st.shake = .8;
     S.banner(`보스 등장: ${nm}`, S.isRaid() ? '협동 레이드 보스! 짝꿍과 체력을 함께 깎아요' : '성까지 오면 생명 10개를 잃어요!', '#ff5d5d'); BQ.SFX.play('alarm');
+  }
+  // 동적 난이도: 적이 너무 빨리 쓸리면 다음 물결이 세지고, 성이 뚫리면 조금 약해져요
+  function adjustPress() {
+    const w = st.wk, p = w.prog, avg = p.length ? p.reduce((a, b) => a + b, 0) / p.length : .5, old = st.press;
+    if (w.leaks > 0) st.press = Math.max(1, st.press * (1 - .06 * Math.min(w.leaks, 4)));
+    else if (p.length >= 3) st.press *= avg < .3 ? 1.25 : avg < .5 ? 1.14 : avg < .7 ? 1.06 : 1;
+    st.press = Math.min(15, st.press); st.wk = { prog: [], leaks: 0 };
+    if (st.press > old * 1.1) S.toast(`적이 너무 쉽게 쓸려서 다음 물결이 강해져요! (×${st.press.toFixed(1)})`, 'bad');
   }
   function startWave() {
     const sd = STAGES[st.stage]; st.wave++; st.phase = 'wave';
@@ -1554,7 +1562,8 @@ function create(S) {
     if (e.hp <= 0) kill(e);
   }
   function kill(e) {
-    if (e.dead) return; e.dead = 1; st.kills++; S.addScore(e.d.sc * (1 + st.stage * .3));
+    if (!e.dead && !e.d.boss) st.wk.prog.push(Math.min(1, e.dist / st.len));
+    if (e.dead) return; e.dead = 1; st.kills++; S.addScore(e.d.sc * (1 + st.stage * .3) * st.press);
     burst(e.x, e.y, e.d.col, e.d.boss ? 50 : 10);
     if (e.d.split) for (let i = 0; i < (e.d.splitN || 2); i++) { const c = spawn(e.d.split, { dist: Math.max(0, e.dist - i * 14) }); c.hp = c.max = c.max * .6; }
     if (e.d.boss) {
@@ -1665,8 +1674,8 @@ function create(S) {
       const alive = st.en.some(e => !e.dead);
       if (!st.spawnQ.length && !st.waitBoss && (!alive || (st.waveT > 28 && !st.boss))) {
         const sd = STAGES[st.stage];
-        if (st.wave >= sd.waves) { if (!alive) { st.clearT = 2.6; S.addScore(250 * (st.stage + 1)); S.addGems(20); S.banner(`${st.stage + 1}단계 클리어!`, st.stage >= 9 ? '왕국을 지켜냈다!' : '탑과 함께 다음 지도로 이사!', '#2ec4b6'); BQ.SFX.play('win'); } }
-        else { S.addScore(40 + st.wave * 10); S.addGems(5); if (!alive) S.autoSend(.5); st.phase = 'prep'; st.prep = 4; }
+        if (st.wave >= sd.waves) { if (!alive) { adjustPress(); st.clearT = 2.6; S.addScore(250 * (st.stage + 1)); S.addGems(20); S.banner(`${st.stage + 1}단계 클리어!`, st.stage >= 9 ? '왕국을 지켜냈다!' : '탑과 함께 다음 지도로 이사!', '#2ec4b6'); BQ.SFX.play('win'); } }
+        else { adjustPress(); S.addScore(40 + st.wave * 10); S.addGems(5); if (!alive) S.autoSend(.5); st.phase = 'prep'; st.prep = 4; }
       }
     }
     if (st.boss && S.match === 'coop') { S.raidSync(key(), st.boss); if (st.boss.hp <= 0) kill(st.boss); }
@@ -1680,7 +1689,7 @@ function create(S) {
       if (e.hold > 0) { e.hold -= dt; sp *= .1; }
       e.dist += sp * dt; const p = posAt(e.dist); e.x = p[0]; e.y = p[1]; e.ang = p[2];
       if (e.dist >= st.len) {
-        e.dead = 1; const loss = e.d.boss ? 10 : 1; st.lives -= loss; if (e.d.boss) { st.boss = null; st.shake = 1; }
+        e.dead = 1; const loss = e.d.boss ? 10 : 1; st.lives -= loss; st.wk.leaks += loss; if (e.d.boss) { st.boss = null; st.shake = 1; }
         S.toast(`${BQ.U.josa(e.d.nm, '이')} 성에 도착! 생명 -${loss}`, 'bad'); BQ.SFX.play('hit');
         if (st.lives <= 0) { S.died(); st.lives = 12; st.bossT = 0; st.en = []; st.spawnQ = []; st.boss = null; st.waitBoss = false; st.wave = 0; st.phase = 'prep'; st.prep = 8; S.banner('성이 무너졌다!', '문제를 풀어 보석을 모으고 다시 도전!', '#ff5d5d'); }
       }
@@ -1813,11 +1822,11 @@ function create(S) {
     }
     g.textAlign = 'center'; for (const x of st.txt) { g.globalAlpha = Math.min(1, x.t * 2); g.font = 'bold 16px Jua'; g.fillStyle = '#fff'; g.fillText(x.s, x.x + 1, x.y + 1); g.fillStyle = x.col; g.fillText(x.s, x.x, x.y); } g.globalAlpha = 1;
     g.restore();
-    g.textAlign = 'left'; g.fillStyle = 'rgba(28,28,40,.6)'; rr(g, 8, 8, 320, 30, 15); g.fill(); g.fillStyle = '#fff'; g.font = '16px Jua';
+    g.textAlign = 'left'; g.fillStyle = 'rgba(28,28,40,.6)'; rr(g, 8, 8, 420, 30, 15); g.fill(); g.fillStyle = '#fff'; g.font = '16px Jua';
     const sd = STAGES[st.stage];
-    g.fillText(st.phase === 'prep' ? `${STAGE_NM[st.stage]} · 준비 ${Math.ceil(st.prep)}초` : `${STAGE_NM[st.stage]} · 물결 ${st.wave}/${sd.waves}`, 22, 29);
+    g.fillText((st.phase === 'prep' ? `${STAGE_NM[st.stage]} · 준비 ${Math.ceil(st.prep)}초` : `${STAGE_NM[st.stage]} · 물결 ${st.wave}/${sd.waves}`) + (st.press > 1.05 ? ` · 적 강함 ×${st.press.toFixed(1)}` : ''), 22, 29);
     if (st.phase === 'prep' && st.prep > 3 && st.stage === S.startStage - 1 && st.wave === 0) { g.fillStyle = 'rgba(28,28,40,.7)'; rr(g, 300, 470, 360, 50, 25); g.fill(); g.fillStyle = '#ffd23f'; g.textAlign = 'center'; g.font = '22px Jua'; g.fillText(`빨리 탑을 세워요! ${Math.ceil(st.prep)}`, 480, 503); }
-    if (S.chain >= 3) { g.textAlign = 'left'; g.fillStyle = 'rgba(247,127,0,.85)'; rr(g, 336, 8, 150, 30, 15); g.fill(); g.fillStyle = '#fff'; g.font = '16px Jua'; g.fillText(`체인 파워 +${Math.round((chainPow() - 1) * 100)}%`, 350, 29); }
+    if (S.chain >= 3) { g.textAlign = 'left'; g.fillStyle = 'rgba(247,127,0,.85)'; rr(g, 436, 8, 150, 30, 15); g.fill(); g.fillStyle = '#fff'; g.font = '16px Jua'; g.fillText(`체인 파워 +${Math.round((chainPow() - 1) * 100)}%`, 450, 29); }
     if (st.speed > 1) { g.fillStyle = '#ffd23f'; g.textAlign = 'right'; g.font = '16px Jua'; g.fillText('▶▶ 2배속', 950, 29); }
     if (st.placing) { g.fillStyle = 'rgba(255,0,110,.85)'; rr(g, 280, 50, 400, 34, 17); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '18px Jua'; g.fillText('빈 땅을 눌러 무지개 성탑을 세워요!', 480, 74); }
     if (st.boss && !st.boss.dead) {
@@ -1913,7 +1922,7 @@ function create(S) {
   };
   S.gems = 150 + (S.startStage - 1) * 110;
   loadStage(S.startStage - 1);
-  inst._st = st;
+  inst._st = st; inst._unl = unlocked; inst._stat = stat; inst._tracks = tracksOf; inst._upCost = upCost;
   return inst;
 }
 BQ.modes = BQ.modes || {};

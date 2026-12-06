@@ -2331,6 +2331,13 @@ function create(S) {
     cand.sort((a, b) => b.s - a.s); st.pads = [];
     const cap = 18 - Math.floor(n / 2);
     for (const c of cand) { if (st.pads.length >= cap) break; if (st.pads.some(p => Math.max(Math.abs(p.x - c.x), Math.abs(p.y - c.y)) <= 1)) continue; st.pads.push({ x: c.x, y: c.y }); }
+    // 외톨이 받침대 없애기: 모든 받침대는 2칸 안에 합성 짝이 될 받침대가 하나 이상 있어야 해요
+    const cheb = (p, q) => Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y));
+    for (let pass = 0; pass < 3; pass++) for (const p of st.pads.slice()) {
+      if (st.pads.some(o => o !== p && cheb(o, p) <= 2)) continue;
+      const c = cand.find(c => cheb(c, p) === 2 && !st.pads.some(o => cheb(o, c) <= 1));
+      if (c) st.pads.push({ x: c.x, y: c.y }); else st.pads.splice(st.pads.indexOf(p), 1);
+    }
     st.boss = null; st.en = []; st.pr = []; st.wave = 0; st.phase = 'prep'; st.prep = 12;
     S.banner(`${n + 1}단계 · ${STAGE_NM[n]}`, `${M.length > 1 ? `길이 ${M.length}갈래! ` : ''}받침대 ${st.pads.length}곳에만 탑을 세울 수 있어요. 자리를 잘 골라요!`, '#fff');
   }

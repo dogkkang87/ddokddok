@@ -2205,6 +2205,7 @@ const MAPS = [
   [[[-1, 1], [5, 1], [5, 4], [9, 4]], [[-1, 7], [5, 7], [5, 4], [9, 4]], [[16, 1], [13, 1], [13, 7], [11, 7], [11, 4], [9, 4]]],
 ];
 const THEME = [['#bde0a8', '#acd497', '#f2e2b8'], ['#c7e9b0', '#b5dd9c', '#efd9a7'], ['#d8f3dc', '#c6ebcb', '#e9dcc0'], ['#f1e3c6', '#e8d6b3', '#d4a373'], ['#cde8f6', '#bfe0f2', '#f7f7f2'], ['#e2ece9', '#d3e3de', '#cdb4db'], ['#fde2e4', '#f9d3d7', '#e5c3a6'], ['#e9edc9', '#dde3b5', '#ccd5ae'], ['#d6e4f0', '#c8dbea', '#b8c0ff'], ['#ffe5d9', '#ffd7c4', '#f4978e']];
+const PAD_STYLE = ['open', 'open', 'open', 'pair', 'open', 'open', 'open', 'pair', 'open', 'open'];
 const STAGE_NM = ['풀밭 마을', '사과 과수원', '바람 언덕', '모래 사막', '눈꽃 호수', '보라 늪지', '사탕 왕국', '초록 협곡', '별빛 성채', '용암 왕좌'];
 const EN = {
   slime: { nm: '젤리', hp: 28, sp: 55, col: '#6fcf97', r: 15, sc: 5 },
@@ -2329,17 +2330,24 @@ function create(S) {
     const cand = [];
     for (let y = 1; y < ROWS; y++) for (let x = 0; x < COLS; x++) { if (st.tiles.has(x + ',' + y) || (x === st.end[0] && y === st.end[1])) continue; if (!near(x, y, 1)) continue; cand.push({ x, y, s: near(x, y, 2) + ((x * 7 + y * 13 + n * 5) % 5) * .1 }); }
     cand.sort((a, b) => b.s - a.s); st.pads = [];
-    const cap = 18 - Math.floor(n / 2);
-    for (const c of cand) { if (st.pads.length >= cap) break; if (st.pads.some(p => Math.max(Math.abs(p.x - c.x), Math.abs(p.y - c.y)) <= 1)) continue; st.pads.push({ x: c.x, y: c.y }); }
-    // 외톨이 받침대 없애기: 모든 받침대는 2칸 안에 합성 짝이 될 받침대가 하나 이상 있어야 해요
     const cheb = (p, q) => Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y));
-    for (let pass = 0; pass < 3; pass++) for (const p of st.pads.slice()) {
-      if (st.pads.some(o => o !== p && cheb(o, p) <= 2)) continue;
-      const c = cand.find(c => cheb(c, p) === 2 && !st.pads.some(o => cheb(o, c) <= 1));
-      if (c) st.pads.push({ x: c.x, y: c.y }); else st.pads.splice(st.pads.indexOf(p), 1);
+    st.tight = PAD_STYLE[n] === 'pair';
+    if (!st.tight) {
+      // 보통 맵: 길 바로 옆 칸이면 어디든 지을 수 있어요 (붙여 지어도 돼요)
+      for (let y = 1; y < ROWS; y++) for (let x = 0; x < COLS; x++) { if (st.tiles.has(x + ',' + y) || (x === st.end[0] && y === st.end[1])) continue; if (near(x, y, 1)) st.pads.push({ x, y }); }
+    } else {
+      // 특수 맵(좁은 협곡): 길 사이 틈에 탑을 2개씩만. 짝끼리는 붙고, 다른 짝과는 떨어져요
+      const cl = []; const clOf = p => cl.find(c => c.includes(p));
+      for (const c of cand) {
+        if (cl.length >= 8 && !cl.some(k => k.length === 1)) break;
+        const touch = st.pads.filter(p => cheb(p, c) <= 1);
+        if (!touch.length) { if (cl.length >= 8) continue; const p = { x: c.x, y: c.y }; st.pads.push(p); cl.push([p]); continue; }
+        if (touch.length === 1 && clOf(touch[0]).length === 1 && (touch[0].x === c.x || touch[0].y === c.y)) { const p = { x: c.x, y: c.y }; st.pads.push(p); clOf(touch[0]).push(p); }
+      }
+      for (const k of cl.filter(k => k.length === 1)) { const p = k[0]; const c = cand.find(c => cheb(c, p) === 1 && (c.x === p.x || c.y === p.y) && !st.pads.some(o => o !== p && cheb(o, c) <= 1)); if (c) { const q = { x: c.x, y: c.y }; st.pads.push(q); k.push(q); } else st.pads.splice(st.pads.indexOf(p), 1); }
     }
     st.boss = null; st.en = []; st.pr = []; st.wave = 0; st.phase = 'prep'; st.prep = 12;
-    S.banner(`${n + 1}단계 · ${STAGE_NM[n]}`, `${M.length > 1 ? `길이 ${M.length}갈래! ` : ''}받침대 ${st.pads.length}곳에만 탑을 세울 수 있어요. 자리를 잘 골라요!`, '#fff');
+    S.banner(`${n + 1}단계 · ${STAGE_NM[n]}${st.tight ? ' · 특수 지형!' : ''}`, `${M.length > 1 ? `길이 ${M.length}갈래! ` : ''}${st.tight ? `좁은 길 사이에 탑을 2개씩만 세울 수 있어요 (${st.pads.length / 2}곳). 어디에 무엇을 둘지 잘 생각해요!` : '길 옆 빈칸 어디든 탑을 세울 수 있어요.'}`, st.tight ? '#ffd23f' : '#fff');
   }
   const isPad = (gx, gy) => st.pads.some(p => p.x === gx && p.y === gy);
   function posAt(L, d) { let i = 0; while (i < L.seg.length && d > L.seg[i]) { d -= L.seg[i]; i++; } if (i >= L.seg.length) { const p = L.pts[L.pts.length - 1]; return [p[0], p[1], 0]; } const a = L.pts[i], b = L.pts[i + 1]; const f = d / L.seg[i]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
